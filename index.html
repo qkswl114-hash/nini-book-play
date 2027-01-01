@@ -3918,18 +3918,50 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
     });
   }
 
+  /* v14: 띄어쓰기·구두점·어절 순서를 무시하는 책 검색 매칭 */
+  function normSearch(s) {
+    return String(s || '').toLowerCase().replace(/[\s·,\.!?'"()\[\]\-_—:+]/g, '');
+  }
+  function matchesBookSearch(b, rawQ, includeMemo) {
+    var q = String(rawQ || '').trim();
+    if (!q) return true;
+    var fields = [b.title || '', b.seriesName || '', b.author || ''];
+    if (includeMemo) fields.push(b.memo || '');
+    var parts = fields.map(normSearch).filter(Boolean);
+    if (!parts.length) return false;
+    var hayNorm = parts.join('\n');
+    var fullNorm = normSearch(q);
+    if (!fullNorm) return true;
+    if (hayNorm.indexOf(fullNorm) !== -1) return true;
+    var toks = q.split(/\s+/).map(normSearch).filter(Boolean);
+    if (!toks.length) return true;
+    if (toks.length > 1 && toks.every(function(t) { return hayNorm.indexOf(t) !== -1; })) return true;
+    function canCover(tok) {
+      if (hayNorm.indexOf(tok) !== -1) return true;
+      var n = tok.length;
+      if (n < 4) return false;
+      var dp = [true];
+      for (var i = 1; i <= n; i++) dp[i] = false;
+      for (var i = 0; i < n; i++) {
+        if (!dp[i]) continue;
+        for (var j = n; j >= i + 2; j--) {
+          if (!dp[j] && hayNorm.indexOf(tok.slice(i, j)) !== -1) dp[j] = true;
+        }
+      }
+      return !!dp[n];
+    }
+    return toks.every(canCover);
+  }
+
   function getFilteredBooks(limitSeriesId) {
-    var q = searchText.trim().toLowerCase();
+    var q = searchText.trim();
     return books.filter(function(b) {
       if (limitSeriesId && b.seriesId !== limitSeriesId) return false;
       if (!limitSeriesId && isBookArchived(b)) return false;
       if (filterStatus !== 'all' && b.status !== filterStatus) return false;
       if (filterCat === '⭐ 찜한 책' && !b.fav) return false;
       if (filterCat !== '전체' && filterCat !== '⭐ 찜한 책' && b.category !== filterCat) return false;
-      if (q) {
-        var hay = (b.title + ' ' + (b.seriesName || '') + ' ' + (b.author || '') + ' ' + (b.memo || '')).toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
-      }
+      if (q && !matchesBookSearch(b, q, true)) return false;
       return true;
     });
   }
@@ -4447,9 +4479,33 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
     // Flat List or Shelf View across all books (with smart cap for ultra-smooth phone scrolling!)
     var list = getFilteredBooks(null);
     if (!list.length) {
+      var archMatches = 0;
+      if (q) archMatches = books.filter(function(b) { return isBookArchived(b) && matchesBookSearch(b, q, true); }).length;
       box.innerHTML = '<div class="empty-box"><p>조건에 맞는 책이 없어요.</p>' +
+        (archMatches ? ('<p class="empty-arch-hint">보관함에 있는 책 ' + archMatches + '권이 있어요. 보관함에서 복원하면 여기서도 찾을 수 있어요.</p>' +
+          '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">' +
+            '<button type="button" class="btn-inline-sm" id="emptyOpenArchive">보관함 보기</button>' +
+          '</div>') : '') +
         '<button type="button" class="btn-primary" id="emptyAddBtn">책 추가하기</button></div>';
       document.getElementById('emptyAddBtn').addEventListener('click', function() { openBookForm(null, openSeriesId || 'single'); });
+      var emptyArchBtn = document.getElementById('emptyOpenArchive');
+      if (emptyArchBtn) emptyArchBtn.addEventListener('click', function() {
+        searchText = '';
+        var si = document.getElementById('searchInput');
+        if (si) si.value = '';
+        var sc = document.getElementById('searchClear');
+        if (sc) sc.classList.remove('show');
+        filterStatus = 'all';
+        filterCat = '전체';
+        openSeriesId = '';
+        sessionSet('openSeriesId', '');
+        viewMode = 'sets';
+        sessionSet('viewMode', 'sets');
+        archiveOpen = true;
+        renderShelf();
+        var ab = document.getElementById('archiveBox');
+        if (ab && ab.scrollIntoView) ab.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
       hint.textContent = '';
       return;
     }
@@ -4956,19 +5012,23 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
       log.forEach(function(e) { logIds[e.id] = true; });
       var cntEl = document.getElementById('dcCount');
       if (cntEl) cntEl.textContent = log.length + '권 체크됨';
-      var q = query.trim().toLowerCase();
+      var q = query.trim();
       var html = '';
       if (q) {
         var matches = books.filter(function(b) {
           if (isBookArchived(b)) return false;
-          return (b.title + ' ' + (b.seriesName || '') + ' ' + (b.author || '')).toLowerCase().indexOf(q) !== -1;
+          return matchesBookSearch(b, q, false);
         });
+        var archMatches = books.filter(function(b) {
+          return isBookArchived(b) && matchesBookSearch(b, q, false);
+        }).length;
         matches.sort(function(a, b) { return (logIds[a.id] ? 0 : 1) - (logIds[b.id] ? 0 : 1); });
         var cap = 60;
         html += '<div class="dcr-sec-head">검색 결과 ' + matches.length + '권' + (matches.length > cap ? (' · 상위 ' + cap + '권') : '') + '</div>';
         html += matches.length
           ? ('<div class="dcr-list">' + matches.slice(0, cap).map(function(b) { return rowHtml(b, !!logIds[b.id]); }).join('') + '</div>')
-          : '<div class="dcr-empty">검색 결과가 없어요. 책 제목이나 전집 이름을 바꿔서 검색해 보세요.</div>';
+          : ('<div class="dcr-empty">검색 결과가 없어요. 책 제목이나 전집 이름을 바꿔서 검색해 보세요.' +
+              (archMatches ? ('<br>보관함에 있는 책 ' + archMatches + '권이 있어요. 책장의 보관함에서 복원하면 여기서도 찾을 수 있어요.') : '') + '</div>');
       } else {
         var recent = books.filter(function(b) { return !isBookArchived(b) && !!b.lastRead; })
           .sort(function(a, b) { return a.lastRead < b.lastRead ? 1 : (a.lastRead > b.lastRead ? -1 : 0); })
