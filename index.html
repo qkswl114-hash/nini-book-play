@@ -3910,6 +3910,17 @@ button, a, [role="button"], .series-card, .book-row {
     if (active) lsSet('streak:' + dateStr, '1');
     else lsRemove('streak:' + dateStr);
   }
+  /* v19: 날짜 키 이동 (어제 = -1) */
+  function shiftDateKey(dateStr, deltaDays) {
+    var d = parseDateKey(dateStr);
+    if (!d) return dateStr;
+    d.setDate(d.getDate() + deltaDays);
+    return todayKey(d);
+  }
+  /* v19: 다 읽음인데 달력·오늘 읽은 책 기록(rlog)이 하나도 없는 책 — 진단 전용 (자동 변환 금지) */
+  function getOrphanDoneBooks() {
+    return books.filter(function(b) { return b.status === 'done' && !latestRlogDateFor(b.id, ''); });
+  }
   // Toggle a book in rlog(dateStr). Returns true when now checked, false when unchecked.
   function toggleDailyCheck(id, dateStr, opts) {
     dateStr = dateStr || todayKey();
@@ -3923,7 +3934,14 @@ button, a, [role="button"], .series-card, .book-row {
     if (idx !== -1) {
       arr.splice(idx, 1);
       setRlog(dateStr, arr);
-      if (b.lastRead === dateStr) b.lastRead = latestRlogDateFor(id, dateStr);
+      var otherLatest = latestRlogDateFor(id, dateStr);
+      if (b.lastRead === dateStr) b.lastRead = otherLatest;
+      /* v19: 체크 취소 복원 — 다른 날짜 기록이 없고 완독·1회 이하인 분명한 단일 체크 취소만 안 읽음으로 되돌림 */
+      if (!otherLatest && b.status === 'done' && (b.readCount || 0) <= 1) {
+        b.status = 'unread';
+        b.readCount = 0;
+        b.lastRead = '';
+      }
       saveBook(b);
       syncStreakForDate(dateStr);
       return false;
@@ -3999,7 +4017,7 @@ button, a, [role="button"], .series-card, .book-row {
         var b = books.find(function(x) { return x.id === id; });
         toggleDailyCheck(id, tk);
         renderShelf(); renderTree();
-        showToast((b ? ('"' + b.title + '" ') : '') + '오늘 체크를 풀었어요');
+        showToast((b ? ('"' + b.title + '" ') : '') + (b && b.status === 'unread' ? '체크를 풀고 안 읽음으로 돌렸어요' : '오늘 체크를 풀었어요'));
       });
     });
   }
@@ -5417,7 +5435,7 @@ button, a, [role="button"], .series-card, .book-row {
           var id = btn.getAttribute('data-dcr');
           var b = books.find(function(x) { return x.id === id; });
           var on = toggleDailyCheck(id, date);
-          showToast(b ? ('"' + b.title + '" ' + (on ? (isToday ? '오늘 독서 체크!' : dateLabelKo(date) + ' 독서 체크!') : '체크를 풀었어요')) : '');
+          showToast(b ? ('"' + b.title + '" ' + (on ? (isToday ? '오늘 독서 체크!' : dateLabelKo(date) + ' 독서 체크!') : (b.status === 'unread' ? '체크를 풀고 안 읽음으로 돌렸어요' : '체크를 풀었어요'))) : '');
           renderShelf(); renderTree();
           draw();
         });
@@ -5556,6 +5574,25 @@ button, a, [role="button"], .series-card, .book-row {
     draw();
   }
 
+  /* v19: 날짜 기록 없는 ‘다 읽음’ 책 수동 복구 안내 박스 — orphanDone.length > 0일 때만 표시 */
+  function orphanDoneBoxHtml() {
+    var list = getOrphanDoneBooks();
+    if (!list.length) return '';
+    var today = todayKey();
+    var yest = shiftDateKey(today, -1);
+    var preview = list.slice(0, 3).map(function(b) { return '‘' + esc(b.title) + '’'; }).join(', ');
+    if (list.length > 3) preview += ' 외 ' + (list.length - 3) + '권';
+    return '<div class="form-group" id="orphanDoneBox" style="padding:12px; background:var(--surface-2); border-radius:12px; border:1px solid var(--line);">' +
+      '<span class="field-label" style="margin-bottom:6px;">날짜 기록 없는 ‘다 읽음’ 책 ' + list.length + '권</span>' +
+      '<div style="font-size:12px; color:var(--ink-2); line-height:1.55;">다 읽음으로 표시돼 있지만 달력·오늘 읽은 책 기록이 비어 있는 책이에요. 원하는 날짜로 한 번에 채울 수 있어요.</div>' +
+      '<div style="font-size:12px; font-weight:700; margin-top:6px; color:var(--ink);">' + preview + '</div>' +
+      '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
+        '<button type="button" class="btn-inline-sm" id="stOrphanYest" data-orphan-date="' + yest + '">어제(' + dateDot(yest) + ')로 채우기</button>' +
+        '<button type="button" class="btn-inline-sm" id="stOrphanToday" data-orphan-date="' + today + '">오늘(' + dateDot(today) + ')로 채우기</button>' +
+      '</div>' +
+    '</div>';
+  }
+
   function openSettings() {
     var name = getChildName();
     var birth = getBirthDate();
@@ -5577,6 +5614,7 @@ button, a, [role="button"], .series-card, .book-row {
         '<select class="styled-select" id="sGoal">' +
           [5,10,15,20,30,45].map(function(m) { return '<option value="' + m + '"' + (m === goal ? ' selected' : '') + '>' + m + '분</option>'; }).join('') +
         '</select></div>' +
+      orphanDoneBoxHtml() +
       '<div class="form-group" style="padding:10px 12px; background:var(--surface-2); border-radius:12px; border:1px solid var(--line);">' +
         '<span class="field-label" style="margin-bottom:6px;">기록 백업 · 복원</span>' +
         '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
@@ -5608,6 +5646,22 @@ button, a, [role="button"], .series-card, .book-row {
     });
     document.getElementById('stClose').addEventListener('click', closeModal);
     document.getElementById('stCancel').addEventListener('click', closeModal);
+    /* v19: 날짜 기록 없는 ‘다 읽음’ 책 → 사용자가 고른 날짜로 일괄 기록 채우기 (수동 버튼으로만) */
+    document.querySelectorAll('#orphanDoneBox [data-orphan-date]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetDate = btn.getAttribute('data-orphan-date');
+        if (!targetDate) return;
+        var list = getOrphanDoneBooks();
+        if (!list.length) return;
+        list.forEach(function(b) {
+          addToRlogOnly(b.id, targetDate);
+          if (!b.lastRead || targetDate >= b.lastRead) { b.lastRead = targetDate; saveBook(b); }
+          markDayRead(targetDate);
+        });
+        renderShelf(); renderTree(); openSettings();
+        showToast(list.length + '권을 ' + dateDot(targetDate) + ' 기록으로 채웠어요');
+      });
+    });
     var stPhotoInput = document.getElementById('stPhotoInput');
     if (stPhotoInput) stPhotoInput.addEventListener('change', function(e) {
       var pf = e.target.files && e.target.files[0];
@@ -9348,6 +9402,22 @@ button, a, [role="button"], .series-card, .book-row {
     remindOpen = !remindOpen;
     sessionSet('remindOpen', remindOpen ? '1' : '0');
     renderRemindCard();
+  });
+
+  /* v19: 자정이 지난 뒤 앱을 다시 열면(visibilitychange) 오늘 날짜 화면을 새 날짜로 갱신 — localStorage 쓰기 없음 */
+  var _bootDayKey = todayKey();
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState !== 'visible') return;
+    var nowDay = todayKey();
+    if (nowDay !== _bootDayKey) {
+      _bootDayKey = nowDay;
+      if (typeof updateHeader === 'function') updateHeader();
+      renderDailyCard();
+      renderRemindCard();
+      renderTree();
+      renderHome();
+      renderEnglish();
+    }
   });
 
   // Boot (never writes to localStorage!)
