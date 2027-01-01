@@ -87,6 +87,11 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -95,8 +100,16 @@ html, body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.45;
-  overflow-x: hidden;
   min-height: 100%;
+}
+
+/* v15: 모달이 열려 있는 동안 배경 스크롤 완전 잠금 (iOS 스크롤 위치 보존) */
+body.modal-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
 }
 
 button, input, select, textarea {
@@ -115,6 +128,12 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   transform: scale(0.97);
 }
 
+/* v15: iOS 300ms 탭 지연·더블탭 확대 방지 */
+button, a, [role="button"], .series-card, .book-row {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .glyph {
   width: 20px;
   height: 20px;
@@ -126,6 +145,8 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   max-width: 960px;
   margin: 0 auto;
   padding: 16px 16px calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 28px);
+  /* v15: iOS Safari에서 스크롤 컨테이너를 만들지 않는 가로 넘침 방지 */
+  overflow-x: clip;
 }
 
 /* Header */
@@ -462,7 +483,8 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 15px;
+  /* v15: 16px 미만이면 iOS Safari가 포커스 시 화면을 확대함 */
+  font-size: 16px;
   outline: none;
 }
 
@@ -689,6 +711,9 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   transition: transform 0.12s ease, background 0.15s ease;
+  /* v15: 화면 밖 책 행 페인트 비용 절감 (미지원 브라우저는 무시) */
+  content-visibility: auto;
+  contain-intrinsic-size: 0 70px;
 }
 
 .row-check {
@@ -1124,7 +1149,8 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   border: 1px solid var(--line);
   background: var(--surface-2);
   color: var(--ink);
-  font-size: 15px;
+  /* v15: iOS 자동 확대 방지 (16px 이상) */
+  font-size: 16px;
   outline: none;
 }
 
@@ -1149,6 +1175,11 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   border-top: 1px solid var(--line);
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -4px 18px rgba(0,0,0,0.06);
+  /* v15: iOS 스크롤 중 하단 탭바 떨림·깜빡임 방지 */
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .tabbar-inner {
@@ -1196,6 +1227,9 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   align-items: flex-end;
   justify-content: center;
   padding: 16px 0 0;
+  /* v15: 모달 뒤 배경으로 스크롤·바운스가 새지 않게 */
+  overscroll-behavior: none;
+  touch-action: none;
 }
 
 .overlay.open {
@@ -1206,8 +1240,13 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
 .sheet {
   width: 100%;
   max-width: 560px;
-  max-height: 90vh;
+  max-height: 88vh;
+  max-height: 88dvh;
+  max-height: 88svh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   background: var(--surface);
   color: var(--ink);
   border-radius: 24px 24px 0 0;
@@ -1420,6 +1459,9 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   box-shadow: var(--shadow);
   padding: 0;
   transition: transform 0.12s ease;
+  /* v15: 화면 밖 전집 카드 페인트 비용 절감 */
+  content-visibility: auto;
+  contain-intrinsic-size: 0 230px;
 }
 .series-card:active { transform: scale(0.98); }
 .series-spine-bar {
@@ -2818,7 +2860,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   font-size: 12px; font-weight: 700; line-height: 1.35; text-align: left; word-break: break-word;
 }
 .hs-board-edit { margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
-.hs-board-input { min-height: 42px; font-size: 13px; }
+.hs-board-input { min-height: 44px; font-size: 16px; }
 .hs-board-edit-btns { display: flex; gap: 6px; }
 .hs-board-edit-btns .hs-mini-btn { flex: 1; min-height: 40px; }
 .hs-board-x { flex-shrink: 0; }
@@ -2899,7 +2941,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
 }
 .en-min-pill.on { background: var(--sky); border-color: var(--sky); color: #FFFFFF; }
 .en-memo-row, .en-phrase-add { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
-.en-memo-input, .en-phrase-input { flex: 1; min-width: 0; min-height: 44px; font-size: 13.5px; padding: 0 12px; }
+.en-memo-input, .en-phrase-input { flex: 1; min-width: 0; min-height: 44px; font-size: 16px; padding: 0 12px; }
 .en-memo-add, .en-add-btn {
   min-height: 44px; padding: 0 12px; border-radius: 12px; flex-shrink: 0;
   background: var(--sky-soft); color: var(--sky); border: 1px solid var(--line);
@@ -2957,7 +2999,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
 .en-prog-last { margin-top: 4px; font-size: 11.5px; color: var(--ink-3); font-weight: 700; }
 .en-prog-memo-row { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
 .en-prog-memo-label { font-size: 11px; font-weight: 800; color: var(--ink-3); flex-shrink: 0; }
-.en-prog-memo-input { flex: 1; min-width: 0; min-height: 40px; font-size: 12.5px; padding: 0 10px; }
+.en-prog-memo-input { flex: 1; min-width: 0; min-height: 44px; font-size: 16px; padding: 0 10px; }
 .en-prog-memo-save {
   min-height: 40px; padding: 0 11px; border-radius: 11px; flex-shrink: 0;
   background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
@@ -3013,7 +3055,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
   <header class="topbar">
     <div class="brand">
       <label class="avatar-btn" id="childAvatarBtn" aria-label="아이 프로필 사진 바꾸기">
-        <img class="avatar-photo" id="childAvatarPhoto" src="covers/child-avatar.jpg" alt="아이 프로필 사진">
+        <img class="avatar-photo" id="childAvatarPhoto" src="covers/child-avatar.jpg" alt="아이 프로필 사진" decoding="async">
         <span class="avatar-fallback" id="childAvatarFallback" aria-hidden="true" style="display:none;"><svg class="avatar-face" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17.5" cy="20.5" r="2.5" fill="currentColor"/><circle cx="30.5" cy="20.5" r="2.5" fill="currentColor"/><path d="M15.5 27.5c2.3 3.5 5.2 5.2 8.5 5.2s6.2-1.7 8.5-5.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>
         <input type="file" accept="image/*" id="childPhotoInput" class="avatar-input" aria-label="아이 프로필 사진 선택">
       </label>
@@ -3679,7 +3721,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
       if (!b) return '';
       var cov = getBookCover(b.id) || getSeriesCover(b.seriesId);
       var thumb = cov
-        ? '<img class="dc-thumb" src="' + cov + '" alt="" loading="lazy">'
+        ? '<img class="dc-thumb" src="' + cov + '" alt="" loading="lazy" decoding="async">'
         : '<span class="dc-swatch" style="background:' + esc(b.color || '#3E73A8') + '"></span>';
       return '<div class="dc-chip">' +
         '<button type="button" class="dc-chip-main" data-dc-open="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 책 정보 열기">' + thumb + '<span class="dc-chip-title">' + esc(b.title) + '</span></button>' +
@@ -3973,9 +4015,9 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
     var bCover = getBookCover(b.id);
     var sCover = (!bCover && showSeries) ? getSeriesCover(b.seriesId) : '';
     var visual = bCover
-      ? '<img class="row-thumb" src="' + bCover + '" alt="" loading="lazy">'
+      ? '<img class="row-thumb" src="' + bCover + '" alt="" loading="lazy" decoding="async">'
       : (sCover
-          ? '<img class="row-thumb mini-sq" src="' + sCover + '" alt="" loading="lazy">'
+          ? '<img class="row-thumb mini-sq" src="' + sCover + '" alt="" loading="lazy" decoding="async">'
           : '<span class="row-swatch" style="background:' + esc(b.color || '#3E73A8') + '"></span>');
     return '<div class="book-row">' +
       '<button type="button" class="row-check ' + b.status + '" data-toggle="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 읽음 상태 바꾸기">' +
@@ -4045,7 +4087,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
     openSeriesId = sid; sessionSet('openSeriesId', sid);
     renderChips();
     renderShelf();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }
 
   function renderRemindCard() {
@@ -4099,7 +4141,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
       if (!b) return '';
       var cov = getBookCover(b.id) || getSeriesCover(b.seriesId);
       var visual = cov
-        ? '<img class="reco-thumb" src="' + cov + '" alt="" loading="lazy">'
+        ? '<img class="reco-thumb" src="' + cov + '" alt="" loading="lazy" decoding="async">'
         : '<span class="reco-cover" style="background:' + esc(b.color || '#3E73A8') + '">' + esc(String(b.title || '').slice(0, 1)) + '</span>';
       var on = rlogHas(tk, b.id);
       var n = b.lastRead ? daysSince(b.lastRead) : null;
@@ -4135,7 +4177,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
         var n = daysSince(b.lastRead) || 0;
         var cov = getBookCover(b.id) || getSeriesCover(b.seriesId);
         var visual = cov
-          ? '<img class="row-thumb" src="' + cov + '" alt="" loading="lazy">'
+          ? '<img class="row-thumb" src="' + cov + '" alt="" loading="lazy" decoding="async">'
           : '<span class="row-swatch" style="background:' + esc(b.color || '#3E73A8') + ';height:44px;"></span>';
         return '<div class="old-row">' + visual +
           '<div class="old-info">' +
@@ -4237,7 +4279,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
         var cnt = books.filter(function(b) { return b.seriesId === s.id; }).length;
         var cov = getSeriesCover(s.id);
         var visual = cov
-          ? '<img class="archive-thumb" src="' + cov + '" alt="" loading="lazy">'
+          ? '<img class="archive-thumb" src="' + cov + '" alt="" loading="lazy" decoding="async">'
           : '<span class="archive-swatch" style="background:' + esc(s.color || '#3E73A8') + '"></span>';
         return '<div class="archive-row" data-arch-row="' + esc(s.id) + '">' +
           '<button type="button" class="archive-open" data-archive-open="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 책 목록 보기">' +
@@ -4290,7 +4332,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
         var sp = sb.length ? Math.round((sd / sb.length) * 100) : 0;
         var cov = getSeriesCover(s.id);
         var topVisual = cov
-          ? '<div class="series-cover-box"><img class="series-cover-img" src="' + cov + '" alt="' + esc(s.name) + ' 표지" loading="lazy"><span class="series-cover-badge">' + esc(s.category) + (s.custom ? ' · 내 추가' : '') + '</span></div>'
+          ? '<div class="series-cover-box"><img class="series-cover-img" src="' + cov + '" alt="' + esc(s.name) + ' 표지" loading="lazy" decoding="async"><span class="series-cover-badge">' + esc(s.category) + (s.custom ? ' · 내 추가' : '') + '</span></div>'
           : '<div class="series-spine-bar" style="background:' + esc(s.color || '#3E73A8') + '"></div>';
         return '<button type="button" class="series-card" data-open-set="' + esc(s.id) + '">' +
           topVisual +
@@ -4336,7 +4378,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
           openSeriesId = btn.getAttribute('data-open-set');
           sessionSet('openSeriesId', openSeriesId);
           renderShelf();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo(0, 0);
         });
       });
       var addBtn = document.getElementById('btnAddSeriesInline');
@@ -4350,7 +4392,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
           sessionSet('openSeriesId', openSeriesId);
           filterStatus = 'all';
           renderShelf();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo(0, 0);
         });
       });
       box.querySelectorAll('[data-archive-restore]').forEach(function(btn) {
@@ -4394,7 +4436,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
         '</div>' +
         (curArchived ? '<div class="drill-arch-banner" id="drillArchBanner"><span class="drill-arch-pill">보관 중 · 메인·알림 제외</span></div>' : '') +
         '<div class="series-drill-info-row">' +
-          (curCov ? ('<div class="series-drill-cover-wrap"><img class="series-drill-cover-img" src="' + curCov + '" alt="' + esc(curSet.name) + ' 표지"></div>') : '') +
+          (curCov ? ('<div class="series-drill-cover-wrap"><img class="series-drill-cover-img" src="' + curCov + '" alt="' + esc(curSet.name) + ' 표지" decoding="async"></div>') : '') +
           '<div style="min-width:0; flex:1;">' +
             '<h3 class="series-drill-title">' + esc(curSet.name) + '</h3>' +
             '<p class="series-drill-note">' + esc(curSet.pub || '') + (curSet.note ? (' · ' + esc(curSet.note)) : '') + '</p>' +
@@ -4504,7 +4546,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
         archiveOpen = true;
         renderShelf();
         var ab = document.getElementById('archiveBox');
-        if (ab && ab.scrollIntoView) ab.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (ab && ab.scrollIntoView) ab.scrollIntoView({ block: 'nearest' });
       });
       hint.textContent = '';
       return;
@@ -4552,8 +4594,10 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
       showToast('다 읽었어요! 칭찬 스티커가 하나 열렸어요');
     } else { b.status = 'unread'; showToast('안 읽음으로 돌렸어요'); }
     saveBook(b);
+    var keepY = window.scrollY || window.pageYOffset || 0;
     renderShelf();
     renderTree();
+    if ((window.scrollY || window.pageYOffset || 0) !== keepY) window.scrollTo(0, keepY);
   }
 
   function addReadCount(id) {
@@ -4565,16 +4609,39 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
     markDayRead();
     addToRlogOnly(b.id, todayKey());
     saveBook(b);
+    var keepY2 = window.scrollY || window.pageYOffset || 0;
     renderShelf();
     renderTree();
+    if ((window.scrollY || window.pageYOffset || 0) !== keepY2) window.scrollTo(0, keepY2);
     showToast('"' + b.title + '" ' + b.readCount + '번째 완독!');
   }
 
+  /* v15: 모달 열림 동안 배경 스크롤 완전 잠금 + 닫을 때 원래 스크롤 위치 복원 */
+  var _bodyScrollY = 0;
+  var _bodyLocked = false;
+  function lockBodyScroll() {
+    if (_bodyLocked) return;
+    _bodyScrollY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.top = '-' + _bodyScrollY + 'px';
+    document.body.classList.add('modal-open');
+    _bodyLocked = true;
+  }
+  function unlockBodyScroll() {
+    if (!_bodyLocked) return;
+    _bodyLocked = false;
+    document.body.classList.remove('modal-open');
+    document.body.style.top = '';
+    window.scrollTo(0, _bodyScrollY);
+  }
   function openModal(html) {
     document.getElementById('modalSheet').innerHTML = html;
     document.getElementById('modalOverlay').classList.add('open');
+    lockBodyScroll();
   }
-  function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    unlockBodyScroll();
+  }
   document.getElementById('modalOverlay').addEventListener('click', function(e) {
     if (e.target.id === 'modalOverlay') closeModal();
   });
@@ -4734,8 +4801,8 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
           '<svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg></button>';
       }).join('');
       var previewHtml = tempCover
-        ? '<img src="' + tempCover + '" alt="책 표지">'
-        : (refSetCover ? '<img src="' + refSetCover + '" alt="전집 대표 표지" style="opacity:0.55;">' : '<span>표지</span>');
+        ? '<img src="' + tempCover + '" alt="책 표지" decoding="async">'
+        : (refSetCover ? '<img src="' + refSetCover + '" alt="전집 대표 표지" style="opacity:0.55;" decoding="async">' : '<span>표지</span>');
       var lrDays = b.lastRead ? daysSince(b.lastRead) : null;
       var lastReadStr = (b.lastRead && lrDays !== null)
         ? ('마지막 읽음: ' + dateDot(b.lastRead) + ' (' + (lrDays === 0 ? '오늘' : lrDays + '일 전') + ')')
@@ -4991,7 +5058,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
     function rowHtml(b, checked) {
       var cov = getBookCover(b.id) || getSeriesCover(b.seriesId);
       var visual = cov
-        ? '<img class="dcr-thumb" src="' + cov + '" alt="" loading="lazy">'
+        ? '<img class="dcr-thumb" src="' + cov + '" alt="" loading="lazy" decoding="async">'
         : '<span class="dcr-swatch" style="background:' + esc(b.color || '#3E73A8') + '"></span>';
       var lr = b.lastRead ? daysSince(b.lastRead) : null;
       return '<button type="button" class="dcr-row' + (checked ? ' checked' : '') + '" data-dcr="' + esc(b.id) + '" aria-pressed="' + (checked ? 'true' : 'false') + '">' +
@@ -5095,7 +5162,13 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
     var backBtn = document.getElementById('dcBackCal');
     if (backBtn) backBtn.addEventListener('click', function() { openReadingCalendar(date, calBack); });
     var sInput = document.getElementById('dcSearch');
-    if (sInput) sInput.addEventListener('input', function() { query = sInput.value; draw(); });
+    var dcSearchTimer = null;
+    if (sInput) sInput.addEventListener('input', function() {
+      /* v15: 일일 체크 검색도 120ms 디바운스 */
+      query = sInput.value;
+      if (dcSearchTimer) clearTimeout(dcSearchTimer);
+      dcSearchTimer = setTimeout(function() { dcSearchTimer = null; draw(); }, 120);
+    });
     draw();
   }
 
@@ -5147,7 +5220,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
         if (!bk) return '';
         var cov = getBookCover(bk.id) || getSeriesCover(bk.seriesId);
         var visual = cov
-          ? '<img class="dcr-thumb" src="' + cov + '" alt="" loading="lazy">'
+          ? '<img class="dcr-thumb" src="' + cov + '" alt="" loading="lazy" decoding="async">'
           : '<span class="dcr-swatch" style="background:' + esc(bk.color || '#3E73A8') + '"></span>';
         return '<button type="button" class="dcr-row checked" data-cal-toggle="' + esc(bk.id) + '" aria-label="' + esc(bk.title) + ' 체크 풀기">' +
           visual +
@@ -5230,7 +5303,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
       '</div>' +
       '<div class="form-group"><span class="field-label">아이 프로필 사진</span>' +
         '<div class="st-photo-row">' +
-          '<span class="st-photo-preview" id="stPhotoPreview">' + '<img src="' + (photo ? esc(photo) : 'covers/child-avatar.jpg') + '" alt="아이 프로필 사진">' + '</span>' +
+          '<span class="st-photo-preview" id="stPhotoPreview">' + '<img src="' + (photo ? esc(photo) : 'covers/child-avatar.jpg') + '" alt="아이 프로필 사진" decoding="async">' + '</span>' +
           '<div class="st-photo-btns">' +
             '<label class="btn-inline-sm" style="display:inline-flex;align-items:center;cursor:pointer;">프로필 사진 바꾸기<input type="file" accept="image/*" id="stPhotoInput" aria-label="아이 프로필 사진 바꾸기" style="display:none;"></label>' +
             '<button type="button" class="btn-inline-sm" id="stPhotoClear" aria-label="사진 지우기"' + (photo ? '' : ' style="display:none;"') + '>사진 지우기</button>' +
@@ -5260,7 +5333,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
         lsSet('meta:childPhoto', dataUrl);
         updateHeader();
         var pv = document.getElementById('stPhotoPreview');
-        if (pv) pv.innerHTML = '<img src="' + esc(dataUrl) + '" alt="">';
+        if (pv) pv.innerHTML = '<img src="' + esc(dataUrl) + '" alt="" decoding="async">';
         var clr = document.getElementById('stPhotoClear');
         if (clr) clr.style.display = 'inline-flex';
         showToast('프로필 사진을 바꿨어요');
@@ -5271,7 +5344,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
       lsRemove('meta:childPhoto');
       updateHeader();
       var pv = document.getElementById('stPhotoPreview');
-      if (pv) pv.innerHTML = '<img src="covers/child-avatar.jpg" alt="아이 프로필 사진">';
+      if (pv) pv.innerHTML = '<img src="covers/child-avatar.jpg" alt="아이 프로필 사진" decoding="async">';
       stPhotoClear.style.display = 'none';
       showToast('프로필 사진을 지웠어요');
     });
@@ -5475,7 +5548,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
     ];
     document.getElementById('badgeGrid').innerHTML = badges.map(function(bg) {
       return '<div class="badge-card' + (bg.ok ? ' earned' : '') + '">' +
-        '<img class="badge-pic" src="_platform/pictures/' + bg.pic + '.png" alt="">' +
+        '<img class="badge-pic" src="_platform/pictures/' + bg.pic + '.png" alt="" decoding="async">' +
         '<div><div class="badge-name">' + bg.name + '</div><div class="badge-desc">' + bg.desc + '</div></div>' +
       '</div>';
     }).join('');
@@ -7926,7 +7999,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
       if (!bk) return '';
       var cov = getBookCover(bk.id) || getSeriesCover(bk.seriesId);
       var visual = cov
-        ? '<img class="dcr-thumb" src="' + cov + '" alt="" loading="lazy">'
+        ? '<img class="dcr-thumb" src="' + cov + '" alt="" loading="lazy" decoding="async">'
         : '<span class="dcr-swatch" style="background:' + esc(bk.color || '#3E73A8') + '"></span>';
       return '<div class="cal-row">' +
         '<button type="button" class="cal-row-main" data-cal-book-open="' + esc(bk.id) + '">' + visual +
@@ -8666,7 +8739,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
       var sp = sb.length ? Math.round((sd / sb.length) * 100) : 0;
       var cov = getSeriesCover(s.id);
       return '<button type="button" class="en-book-card" data-en-book="' + esc(s.id) + '">' +
-        (cov ? '<img class="en-book-cover" src="' + cov + '" alt="' + esc(s.name) + ' 표지" loading="lazy">' : '<span class="en-book-cover en-book-cover-empty" style="background:' + esc(s.color || '#7C68B8') + '"></span>') +
+        (cov ? '<img class="en-book-cover" src="' + cov + '" alt="' + esc(s.name) + ' 표지" loading="lazy" decoding="async">' : '<span class="en-book-cover en-book-cover-empty" style="background:' + esc(s.color || '#7C68B8') + '"></span>') +
         '<span class="en-book-body">' +
           '<span class="en-book-name">' + esc(s.name) + '</span>' +
           '<span class="en-book-count">' + sd + ' / ' + sb.length + '권</span>' +
@@ -8776,12 +8849,20 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
 
   var searchInput = document.getElementById('searchInput');
   var searchClear = document.getElementById('searchClear');
+  var searchDebounceTimer = null;
   searchInput.addEventListener('input', function() {
+    /* v15: 한글 조합 중 자음마다 672권 DOM을 다시 그리지 않도록 120ms 디바운스 (X 버튼은 즉시 표시) */
     searchText = searchInput.value;
     searchClear.classList.toggle('show', !!searchText);
-    renderShelf();
+    if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(function() {
+      searchDebounceTimer = null;
+      renderShelf();
+    }, 120);
   });
   searchClear.addEventListener('click', function() {
+    /* v15: X(지우기)는 디바운스 없이 즉시 반영 */
+    if (searchDebounceTimer) { clearTimeout(searchDebounceTimer); searchDebounceTimer = null; }
     searchInput.value = '';
     searchText = '';
     searchClear.classList.remove('show');
@@ -8848,7 +8929,7 @@ button:active, a.btn-action:active, .book-spine:active, .book-row:active {
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').catch(function() {});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function() {});
   });
 }
 </script>

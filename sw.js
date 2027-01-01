@@ -1,4 +1,4 @@
-const CACHE = 'kids-reading-v14-public';
+const CACHE = 'kids-reading-v15-public';
 const ASSETS = [
   "./",
   "./index.html",
