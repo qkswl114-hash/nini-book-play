@@ -2206,7 +2206,7 @@ button, a, [role="button"], .series-card, .book-row {
   background: var(--surface-2); border: 1.5px solid transparent; text-align: left;
 }
 .dcr-row.checked { background: var(--mint-soft); border-color: rgba(47,125,91,0.4); }
-.dcr-thumb { width: 34px; height: 44px; object-fit: cover; border-radius: 5px; flex-shrink: 0; border: 1px solid var(--line); background: var(--surface); }
+.dcr-thumb { width: 40px; height: 54px; object-fit: cover; border-radius: 5px; flex-shrink: 0; border: 1px solid var(--line); background: var(--surface); }
 .dcr-swatch { width: 12px; height: 34px; border-radius: 4px; flex-shrink: 0; margin: 0 11px; }
 .dcr-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .dcr-title { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3048,6 +3048,177 @@ button, a, [role="button"], .series-card, .book-row {
   .en-prog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .en-books-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+
+/* ===== v16: 하루 읽은 책 표지 그리드 카드 (참고 사진 그대로) ===== */
+.dbc-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px 14px 12px;
+  box-shadow: var(--shadow);
+}
+.dbc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 0 2px;
+  text-align: left;
+}
+.dbc-head-btn {
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 4px;
+  padding: 4px 2px 8px;
+  cursor: pointer;
+}
+.dbc-head-btn:active { opacity: 0.72; }
+.dbc-date {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.dbc-count {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.dbc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) {
+  .dbc-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.dbc-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 7px rgba(176, 98, 128, 0.14);
+  text-align: left;
+  transition: transform 0.12s ease;
+}
+.dbc-tile:active { transform: scale(0.96); }
+@media (prefers-color-scheme: dark) {
+  .dbc-tile { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38); }
+}
+.dbc-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 개별 표지가 없어 전집 대표 표지로 폴백된 책만 하단에 짧은 제목 캡션 (개별 표지 사진 위에는 글자 없음) */
+.dbc-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  padding: 14px 4px 3px;
+  background: linear-gradient(to top, rgba(28, 16, 23, 0.82) 0%, rgba(28, 16, 23, 0.5) 55%, rgba(28, 16, 23, 0) 100%);
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.dbc-tile.is-swatch { display: flex; align-items: flex-end; justify-content: center; padding: 4px; }
+.dbc-swatch-cap {
+  display: block;
+  width: 100%;
+  padding: 2px 3px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dbc-foot { margin-top: 10px; }
+.dbc-more-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+.dbc-more-btn:active, .day-feed-more:active { transform: scale(0.98); }
+.dbc-plain { padding: 12px; }
+
+/* v16: 표지 / 목록 세그먼트 토글 (달력 선택일 · 다 읽음 필터) */
+.seg-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.seg-btn {
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(176, 98, 128, 0.14);
+}
+.cal-view-row { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.shelf-done-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+.shelf-done-count { font-size: 13px; font-weight: 800; color: var(--ink-2); }
+
+/* v16: 책장 오늘 읽은 책 카드 + 하루별 표지 피드 */
+.today-read { margin-bottom: 14px; }
+.today-read-title { margin: 0 2px 8px; font-family: var(--font-display); font-size: 16px; color: var(--ink); }
+.day-feed { margin: 2px 0 16px; }
+.day-feed-title { margin: 0; font-family: var(--font-display); font-size: 19px; color: var(--ink); }
+.day-feed-sub { margin: 3px 0 10px; font-size: 12.5px; color: var(--ink-2); }
+.day-feed-list { display: flex; flex-direction: column; gap: 10px; }
+.day-feed-more {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+}
+.day-feed-empty {
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  text-align: center;
+}
 </style>
 </head>
 <body>
@@ -3103,6 +3274,9 @@ button, a, [role="button"], .series-card, .book-row {
         </button>
       </div>
     </section>
+
+    <!-- v16: 오늘 읽은 책 표지 그리드 카드 (오늘 1권 이상일 때만 표시) -->
+    <section class="today-read" id="todayReadCard" aria-label="오늘 읽은 책" style="display:none;"></section>
 
     <div class="summary-board">
       <div class="summary-stats">
@@ -3204,6 +3378,8 @@ button, a, [role="button"], .series-card, .book-row {
       </div>
     </div>
     <section class="panel cal-unified" id="treeCal" aria-label="월간 통합 달력"></section>
+    <!-- v16: 하루별 읽은 책 표지 그리드 피드 -->
+    <section class="day-feed" id="dayFeed" aria-label="하루별 읽은 책 표지 모아보기"></section>
     <div class="tree-hero">
       <h2 class="tree-stage-title" id="treeStageTitle">작은 새싹이 돋았어요</h2>
       <p class="tree-stage-sub" id="treeStageSub">책을 다 읽을 때마다 나무에 스티커가 하나씩 열려요</p>
@@ -3708,6 +3884,23 @@ button, a, [role="button"], .series-card, .book-row {
     document.getElementById('dailySub').textContent = log.length
       ? ('오늘 ' + log.length + '권 읽었어요 · 칭찬나무에도 스티커가 열려요')
       : '오늘 읽은 책을 톡 체크해 보세요';
+    /* v16: 오늘 읽은 책 표지 그리드 카드 — 오늘 1권 이상일 때만 표시, 0권이면 숨김 */
+    var tBox = document.getElementById('todayReadCard');
+    if (tBox) {
+      var tBooks = dbcBooksForDate(tk);
+      if (tBooks.length) {
+        tBox.style.display = '';
+        tBox.innerHTML = '<h3 class="today-read-title">오늘 읽은 책</h3>' +
+          dbcCardHtml(tk, tBooks, {
+            cls: 'dbc-today',
+            footer: '<div class="dbc-foot"><button type="button" class="dbc-more-btn" data-dbc-jump="' + tk + '">달력에서 더 보기</button></div>'
+          });
+        bindDbcActions(tBox);
+      } else {
+        tBox.style.display = 'none';
+        tBox.innerHTML = '';
+      }
+    }
     var box = document.getElementById('dailyChips');
     if (!log.length) {
       box.className = 'daily-chips empty';
@@ -4013,7 +4206,8 @@ button, a, [role="button"], .series-card, .book-row {
     var iconName = b.status === 'reading' ? 'clock' : 'check';
     var lrDays = b.lastRead ? daysSince(b.lastRead) : null;
     var bCover = getBookCover(b.id);
-    var sCover = (!bCover && showSeries) ? getSeriesCover(b.seriesId) : '';
+    /* v16: 전집 상세 안에서도 개별 표지가 없는 책은 전집 대표 표지라도 보이게 (개별 표지 우선) */
+    var sCover = !bCover ? getSeriesCover(b.seriesId) : '';
     var visual = bCover
       ? '<img class="row-thumb" src="' + bCover + '" alt="" loading="lazy" decoding="async">'
       : (sCover
@@ -4555,11 +4749,31 @@ button, a, [role="button"], .series-card, .book-row {
     var cap = (viewMode === 'shelf') ? 60 : 80;
     var shown = list.slice(0, cap);
 
+    /* v16: 다 읽음 필터일 때 표지 / 목록 토글 (기본 목록 유지) */
+    var doneBar = '';
+    if (filterStatus === 'done') {
+      doneBar = '<div class="shelf-done-bar" id="shelfDoneBar">' +
+        '<span class="shelf-done-count">다 읽은 책 ' + list.length + '권</span>' +
+        '<div class="seg-toggle" role="group" aria-label="다 읽은 책 보기 방식">' +
+          '<button type="button" class="seg-btn' + (shelfDoneView === 'cover' ? ' active' : '') + '" data-shelf-done-view="cover" aria-pressed="' + (shelfDoneView === 'cover' ? 'true' : 'false') + '">표지</button>' +
+          '<button type="button" class="seg-btn' + (shelfDoneView === 'list' ? ' active' : '') + '" data-shelf-done-view="list" aria-pressed="' + (shelfDoneView === 'list' ? 'true' : 'false') + '">목록</button>' +
+        '</div>' +
+      '</div>';
+      if (shelfDoneView === 'cover') {
+        box.innerHTML = doneBar +
+          '<div class="dbc-card dbc-plain"><div class="dbc-grid">' + list.map(dbcTileHtml).join('') + '</div></div>';
+        bindDbcActions(box);
+        bindShelfDoneToggle(box);
+        hint.textContent = '다 읽은 책 ' + list.length + '권을 표지 그리드로 모아 봤어요.';
+        return;
+      }
+    }
+
     if (viewMode === 'shelf') {
       var perShelf = window.innerWidth >= 720 ? 10 : 5;
       var rows = [];
       for (var i = 0; i < shown.length; i += perShelf) rows.push(shown.slice(i, i + perShelf));
-      box.innerHTML = '<div class="shelf-unit">' + rows.map(function(row) {
+      box.innerHTML = doneBar + '<div class="shelf-unit">' + rows.map(function(row) {
         var spines = row.map(function(b, idx) {
           var h = 118 + ((b.title.length * 7 + idx * 11) % 30);
           var badgeIcon = b.status === 'done' ? 'check' : (b.status === 'reading' ? 'clock' : 'circle');
@@ -4573,9 +4787,10 @@ button, a, [role="button"], .series-card, .book-row {
         return '<div class="shelf-row"><div class="shelf-books">' + spines + '</div><div class="shelf-plank"></div></div>';
       }).join('') + '</div>';
     } else {
-      box.innerHTML = '<div class="book-list">' + shown.map(function(b) { return renderBookRowHtml(b, true); }).join('') + '</div>';
+      box.innerHTML = doneBar + '<div class="book-list">' + shown.map(function(b) { return renderBookRowHtml(b, true); }).join('') + '</div>';
     }
     bindBookActions(box);
+    bindShelfDoneToggle(box);
     hint.textContent = list.length > cap
       ? ('전체 ' + list.length + '권 중 ' + cap + '권을 보여 드려요. 검색창이나 전집별 보기에서 원하는 책을 빠르게 찾아 보세요!')
       : ('총 ' + list.length + '권 검색됨');
@@ -5455,6 +5670,7 @@ button, a, [role="button"], .series-card, .book-row {
 
   function renderTree() {
     renderUnifiedCalendar();
+    renderDayFeed();
     var totalReads = countTotalReads();
     var streak = calcStreak();
     var todayMin = Math.floor(getTodaySec() / 60);
@@ -7840,6 +8056,131 @@ button, a, [role="button"], .series-card, .book-row {
     draw();
   }
 
+  /* =====================================================================
+     v16: 하루 읽은 책 표지 그리드 카드 (참고 사진 그대로)
+     - .dbc-card: 헤더(YYYY.MM.DD (요일) | N권) + 3:4 표지 그리드(모바일 5열, 560px+ 6열)
+     - 개별 표지(getBookCover)가 있으면 사진만 깨끗하게, 전집 대표 표지 폴백일 때만
+       하단 반투명 캡션으로 짧은 책 제목을 띄운다. 둘 다 없으면 색 스와치 + 제목.
+     - 타일 탭 → openBookDetail(책 상세에서 개별 표지 등록 가능)
+     ===================================================================== */
+  var calBookView = sessionGet('calBookView', 'cover');
+  if (calBookView !== 'cover' && calBookView !== 'list') calBookView = 'cover';
+  var shelfDoneView = sessionGet('shelfDoneView', 'list');
+  if (shelfDoneView !== 'cover' && shelfDoneView !== 'list') shelfDoneView = 'list';
+  var dayFeedLimit = 7;
+  var DAY_FEED_STEP = 14;
+
+  function dbcDateLabel(dateStr) {
+    var d = parseDateKey(dateStr);
+    if (!d) return String(dateStr || '');
+    return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + ' (' + WEEKDAYS_KO[d.getDay()] + ')';
+  }
+  function dbcCaption(b) {
+    var t = String((b && b.title) || '').replace(/[—–]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (t.length > 12) t = t.slice(0, 11).trim() + '…';
+    return t;
+  }
+  function dbcBooksForDate(dateStr) {
+    var arr = getRlog(dateStr).slice().sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); });
+    var out = [];
+    arr.forEach(function(e) {
+      var bk = books.find(function(x) { return x.id === e.id; });
+      if (bk) out.push(bk);
+    });
+    return out;
+  }
+  function dbcTileHtml(bk) {
+    var aria = ' aria-label="' + esc(bk.title) + ' 책 정보 열기"';
+    var bCover = getBookCover(bk.id);
+    if (bCover) {
+      /* 개별 표지가 있으면 사진만 깨끗하게 (글자가 사진 위에 겹치지 않게) */
+      return '<button type="button" class="dbc-tile" data-dbc-open="' + esc(bk.id) + '"' + aria + '>' +
+        '<img src="' + bCover + '" alt="" loading="lazy" decoding="async">' +
+      '</button>';
+    }
+    var sCover = getSeriesCover(bk.seriesId);
+    if (sCover) {
+      /* 전집 대표 표지로 폴백된 책은 같은 전집 책끼리 헷갈리지 않게 하단 캡션으로 구별 */
+      return '<button type="button" class="dbc-tile is-fallback" data-dbc-open="' + esc(bk.id) + '"' + aria + '>' +
+        '<img src="' + sCover + '" alt="" loading="lazy" decoding="async">' +
+        '<span class="dbc-cap">' + esc(dbcCaption(bk)) + '</span>' +
+      '</button>';
+    }
+    return '<button type="button" class="dbc-tile is-swatch" data-dbc-open="' + esc(bk.id) + '" style="background:' + esc(bk.color || '#3E73A8') + ';"' + aria + '>' +
+      '<span class="dbc-swatch-cap">' + esc(dbcCaption(bk)) + '</span>' +
+    '</button>';
+  }
+  function dbcCardHtml(dateStr, bkList, opts) {
+    opts = opts || {};
+    var headInner = '<span class="dbc-date">' + esc(dbcDateLabel(dateStr)) + '</span><span class="dbc-count">' + bkList.length + '권</span>';
+    var head = opts.jump
+      ? '<button type="button" class="dbc-head dbc-head-btn" data-dbc-jump="' + esc(dateStr) + '" aria-label="' + esc(dateLabelKo(dateStr)) + ' 달력에서 보기">' + headInner + '</button>'
+      : '<div class="dbc-head">' + headInner + '</div>';
+    return '<section class="dbc-card' + (opts.cls ? (' ' + opts.cls) : '') + '">' +
+      head +
+      '<div class="dbc-grid">' + bkList.map(dbcTileHtml).join('') + '</div>' +
+      (opts.footer || '') +
+    '</section>';
+  }
+  function bindDbcActions(root) {
+    if (!root) return;
+    root.querySelectorAll('[data-dbc-open]').forEach(function(btn) {
+      btn.addEventListener('click', function() { openBookDetail(btn.getAttribute('data-dbc-open')); });
+    });
+    root.querySelectorAll('[data-dbc-jump]').forEach(function(btn) {
+      btn.addEventListener('click', function() { jumpToCalendarDate(btn.getAttribute('data-dbc-jump')); });
+    });
+  }
+  function bindShelfDoneToggle(root) {
+    if (!root) return;
+    root.querySelectorAll('[data-shelf-done-view]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var v = btn.getAttribute('data-shelf-done-view');
+        if (v !== 'cover' && v !== 'list') return;
+        shelfDoneView = v;
+        sessionSet('shelfDoneView', v);
+        renderShelf();
+      });
+    });
+  }
+  function dayFeedDates() {
+    var out = [];
+    lsKeys().forEach(function(k) {
+      if (!k || k.indexOf('rlog:') !== 0) return;
+      var ds = k.slice(5);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(ds)) out.push(ds);
+    });
+    out.sort(function(a, b) { return a < b ? 1 : (a > b ? -1 : 0); });
+    return out;
+  }
+  function renderDayFeed() {
+    var box = document.getElementById('dayFeed');
+    if (!box) return;
+    var dates = [];
+    dayFeedDates().forEach(function(ds) {
+      var list = dbcBooksForDate(ds);
+      if (list.length) dates.push({ date: ds, books: list });
+    });
+    var head = '<div class="day-feed-head"><h2 class="day-feed-title">하루별 읽은 책 표지 모아보기</h2>' +
+      '<p class="day-feed-sub">' + (dates.length ? ('독서한 날 ' + dates.length + '일 · 최신순') : '읽은 날마다 표지가 차곡차곡 쌓여요') + '</p></div>';
+    if (!dates.length) {
+      box.innerHTML = head + '<div class="day-feed-empty">아직 모아 볼 독서 기록이 없어요. 오늘 읽은 책을 체크하면 날짜별 표지 카드가 여기에 쌓여요.</div>';
+      return;
+    }
+    var shown = dates.slice(0, dayFeedLimit);
+    var cards = shown.map(function(it) { return dbcCardHtml(it.date, it.books, { jump: true, cls: 'dbc-feed-card' }); }).join('');
+    var more = dates.length > shown.length
+      ? '<button type="button" class="day-feed-more" id="dayFeedMore">이전 기록 더 보기</button>'
+      : '';
+    box.innerHTML = head + '<div class="day-feed-list" id="dayFeedList">' + cards + '</div>' + more;
+    bindDbcActions(box);
+    var moreBtn = document.getElementById('dayFeedMore');
+    if (moreBtn) moreBtn.addEventListener('click', function() {
+      dayFeedLimit += DAY_FEED_STEP;
+      renderDayFeed();
+    });
+  }
+
   /* ===== 칭찬·달력 탭: 월간 통합 달력 (책 rlog + 홈스쿨 hlog + 유치원·예약 일정 kevt) ===== */
   var calY = null, calM = null, calSel = '';
 
@@ -8009,6 +8350,21 @@ button, a, [role="button"], .series-card, .book-row {
       '</div>';
     }).join('');
 
+    /* v16: 선택한 날짜의 읽은 책 — 표지 그리드 카드 / 기존 목록 전환 */
+    var selBookList = dbcBooksForDate(calSel);
+    var calBookCoverHtml = selBookList.length ? dbcCardHtml(calSel, selBookList, { cls: 'dbc-in-cal' }) : '';
+    var calBookToggleHtml = selBookList.length
+      ? '<div class="cal-view-row"><div class="seg-toggle" role="group" aria-label="읽은 책 보기 방식">' +
+          '<button type="button" class="seg-btn' + (calBookView === 'cover' ? ' active' : '') + '" data-cal-book-view="cover" aria-pressed="' + (calBookView === 'cover' ? 'true' : 'false') + '">표지</button>' +
+          '<button type="button" class="seg-btn' + (calBookView === 'list' ? ' active' : '') + '" data-cal-book-view="list" aria-pressed="' + (calBookView === 'list' ? 'true' : 'false') + '">목록</button>' +
+        '</div></div>'
+      : '';
+    var calBooksBodyHtml = selBookList.length
+      ? (calBookView === 'cover'
+          ? calBookCoverHtml
+          : ('<div class="cal-sel-list">' + bookRows + '</div>'))
+      : ('<div class="cal-sel-list">' + (bookRows || '<div class="cal-empty">' + (selFuture ? '아직 오지 않은 날짜예요.' : '이 날은 체크한 책이 없어요.') + '</div>') + '</div>');
+
     var hsRows = selHlog.slice().sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); }).map(function(e) {
       var it = itemMap[e.id] || { name: '지운 항목', color: '#7A6554', cat: '' };
       var prog = hprogGet(e.id);
@@ -8072,9 +8428,10 @@ button, a, [role="button"], .series-card, .book-row {
     if (selHlog.length || selHfree.length) selSummary.push('홈스쿨 ' + (selHlog.length + selHfree.length) + '회');
     if (selElog.length) selSummary.push('영어 ' + selElog.length + '회');
     if (selEvts.length) selSummary.push('일정 ' + selEvts.length + '건');
+    var selCanSwipe = calBookView === 'list' || selHlog.length || selHfree.length || selElog.length || selEvts.length;
     var selSummaryText = selFuture
       ? (selEvts.length ? selSummary.join(' · ') : '아직 오지 않은 날짜')
-      : (selSummary.length ? selSummary.join(' · ') + ' · × 빼기' : '');
+      : (selSummary.length ? selSummary.join(' · ') + (selCanSwipe ? ' · × 빼기' : '') : '');
 
     box.innerHTML =
       '<div class="cal-uc-head">' +
@@ -8091,11 +8448,12 @@ button, a, [role="button"], .series-card, .book-row {
       '<div class="cal-days">' + cells + '</div>' +
       '<div class="cal-detail">' +
         '<div class="cal-sel-head"><strong>' + esc(dateLabelKo(calSel)) + '</strong><span>' + esc(selSummaryText) + '</span></div>' +
-        '<div class="cal-sec">' +
+        '<div class="cal-sec" id="calBookSec">' +
           '<div class="cal-sec-head"><span class="cal-sec-title">📚 읽은 책</span>' +
             (!selFuture ? '<button type="button" class="btn-inline-sm primary" id="ucAddBook">+ 책 체크</button>' : '') +
           '</div>' +
-          '<div class="cal-sel-list">' + (bookRows || '<div class="cal-empty">' + (selFuture ? '아직 오지 않은 날짜예요.' : '이 날은 체크한 책이 없어요.') + '</div>') + '</div>' +
+          calBookToggleHtml +
+          calBooksBodyHtml +
         '</div>' +
         '<div class="cal-sec">' +
           '<div class="cal-sec-head"><span class="cal-sec-title">🧩 홈스쿨 · 수업</span>' +
@@ -8133,6 +8491,16 @@ button, a, [role="button"], .series-card, .book-row {
     box.querySelectorAll('[data-cal-book-open]').forEach(function(btn) {
       btn.addEventListener('click', function() { openBookDetail(btn.getAttribute('data-cal-book-open')); });
     });
+    box.querySelectorAll('[data-cal-book-view]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var v = btn.getAttribute('data-cal-book-view');
+        if (v !== 'cover' && v !== 'list') return;
+        calBookView = v;
+        sessionSet('calBookView', v);
+        renderUnifiedCalendar();
+      });
+    });
+    bindDbcActions(box);
     box.querySelectorAll('[data-cal-book-remove]').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var id = btn.getAttribute('data-cal-book-remove');
