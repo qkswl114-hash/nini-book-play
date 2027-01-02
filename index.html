@@ -154,8 +154,8 @@ button, a, [role="button"], .series-card, .book-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: 8px;
+  padding: 12px 12px;
   margin-bottom: 10px;
   background: var(--wall-deep);
   border: 1px solid var(--line);
@@ -166,7 +166,7 @@ button, a, [role="button"], .series-card, .book-row {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -245,19 +245,21 @@ button, a, [role="button"], .series-card, .book-row {
   min-width: 0;
 }
 
+/* v21: 모바일 390px에서 제목 한 줄 유지 */
 .brand-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: clamp(15px, 4.1vw, 18px);
   line-height: 1.15;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   word-break: keep-all;
 }
 
 .brand-sub {
   margin: 2px 0 0;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink-2);
   white-space: nowrap;
   overflow: hidden;
@@ -309,18 +311,19 @@ button, a, [role="button"], .series-card, .book-row {
 
 .add-pill {
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   box-shadow: 0 4px 12px rgba(226, 107, 146, 0.28);
   transition: transform 0.12s ease;
 }
+.add-pill .glyph { width: 17px; height: 17px; }
 
 /* Views */
 .view { display: none; }
@@ -3222,6 +3225,27 @@ button, a, [role="button"], .series-card, .book-row {
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="glyph-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="glyph-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="glyph-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="glyph-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="glyph-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="glyph-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
+  <symbol id="glyph-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="glyph-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol>
+  <symbol id="glyph-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></symbol>
+  <symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="glyph-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></symbol>
+  <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9C.5 8 3.2 4 7 4c2.1 0 3.7 1.1 5 2.8C13.3 5.1 14.9 4 17 4c3.8 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z" fill="currentColor" stroke="currentColor"/></symbol>
+  <symbol id="glyph-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.44 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z" fill="currentColor" stroke="currentColor"/></symbol>
+</svg>
 <div class="app">
   <header class="topbar">
     <div class="brand">
@@ -3747,7 +3771,111 @@ button, a, [role="button"], .series-card, .book-row {
     'fr-edu2_27': 'book_covers/fr-edu2_27.jpg',
     'fr-edu2_29': 'book_covers/fr-edu2_29.jpg',
     'fr-edu2_36': 'book_covers/fr-edu2_36.jpg',
-    'fr-scimath_3': 'book_covers/fr-scimath_3.jpg'
+    'fr-scimath_3': 'book_covers/fr-scimath_3.jpg',
+    'fr-disney_10': 'book_covers/fr-disney_10.jpg',
+    'fr-disney_11': 'book_covers/fr-disney_11.jpg',
+    'fr-disney_12': 'book_covers/fr-disney_12.jpg',
+    'fr-disney_13': 'book_covers/fr-disney_13.jpg',
+    'fr-disney_14': 'book_covers/fr-disney_14.jpg',
+    'fr-disney_16': 'book_covers/fr-disney_16.jpg',
+    'fr-disney_17': 'book_covers/fr-disney_17.jpg',
+    'fr-disney_18': 'book_covers/fr-disney_18.jpg',
+    'fr-disney_19': 'book_covers/fr-disney_19.jpg',
+    'fr-disney_2': 'book_covers/fr-disney_2.jpg',
+    'fr-disney_20': 'book_covers/fr-disney_20.jpg',
+    'fr-disney_21': 'book_covers/fr-disney_21.jpg',
+    'fr-disney_22': 'book_covers/fr-disney_22.jpg',
+    'fr-disney_23': 'book_covers/fr-disney_23.jpg',
+    'fr-disney_24': 'book_covers/fr-disney_24.jpg',
+    'fr-disney_25': 'book_covers/fr-disney_25.jpg',
+    'fr-disney_26': 'book_covers/fr-disney_26.jpg',
+    'fr-disney_27': 'book_covers/fr-disney_27.jpg',
+    'fr-disney_28': 'book_covers/fr-disney_28.jpg',
+    'fr-disney_29': 'book_covers/fr-disney_29.jpg',
+    'fr-disney_3': 'book_covers/fr-disney_3.jpg',
+    'fr-disney_30': 'book_covers/fr-disney_30.jpg',
+    'fr-disney_31': 'book_covers/fr-disney_31.jpg',
+    'fr-disney_32': 'book_covers/fr-disney_32.jpg',
+    'fr-disney_33': 'book_covers/fr-disney_33.jpg',
+    'fr-disney_37': 'book_covers/fr-disney_37.jpg',
+    'fr-disney_38': 'book_covers/fr-disney_38.jpg',
+    'fr-disney_39': 'book_covers/fr-disney_39.jpg',
+    'fr-disney_4': 'book_covers/fr-disney_4.jpg',
+    'fr-disney_40': 'book_covers/fr-disney_40.jpg',
+    'fr-disney_41': 'book_covers/fr-disney_41.jpg',
+    'fr-disney_42': 'book_covers/fr-disney_42.jpg',
+    'fr-disney_43': 'book_covers/fr-disney_43.jpg',
+    'fr-disney_44': 'book_covers/fr-disney_44.jpg',
+    'fr-disney_45': 'book_covers/fr-disney_45.jpg',
+    'fr-disney_46': 'book_covers/fr-disney_46.jpg',
+    'fr-disney_47': 'book_covers/fr-disney_47.jpg',
+    'fr-disney_48': 'book_covers/fr-disney_48.jpg',
+    'fr-disney_49': 'book_covers/fr-disney_49.jpg',
+    'fr-disney_5': 'book_covers/fr-disney_5.jpg',
+    'fr-disney_50': 'book_covers/fr-disney_50.jpg',
+    'fr-disney_51': 'book_covers/fr-disney_51.jpg',
+    'fr-disney_52': 'book_covers/fr-disney_52.jpg',
+    'fr-disney_53': 'book_covers/fr-disney_53.jpg',
+    'fr-disney_54': 'book_covers/fr-disney_54.jpg',
+    'fr-disney_55': 'book_covers/fr-disney_55.jpg',
+    'fr-disney_56': 'book_covers/fr-disney_56.jpg',
+    'fr-disney_57': 'book_covers/fr-disney_57.jpg',
+    'fr-disney_58': 'book_covers/fr-disney_58.jpg',
+    'fr-disney_59': 'book_covers/fr-disney_59.jpg',
+    'fr-disney_6': 'book_covers/fr-disney_6.jpg',
+    'fr-disney_7': 'book_covers/fr-disney_7.jpg',
+    'fr-disney_8': 'book_covers/fr-disney_8.jpg',
+    'fr-disney_9': 'book_covers/fr-disney_9.jpg',
+    'fr-scimath_14': 'book_covers/fr-scimath_14.jpg',
+    'fr-scimath_19': 'book_covers/fr-scimath_19.jpg',
+    'fr-scimath_20': 'book_covers/fr-scimath_20.jpg',
+    'fr-scimath_23': 'book_covers/fr-scimath_23.jpg',
+    'fr-scimath_24': 'book_covers/fr-scimath_24.jpg',
+    'fr-scimath_25': 'book_covers/fr-scimath_25.jpg',
+    'fr-scimath_26': 'book_covers/fr-scimath_26.jpg',
+    'fr-scimath_27': 'book_covers/fr-scimath_27.jpg',
+    'fr-scimath_29': 'book_covers/fr-scimath_29.jpg',
+    'fr-scimath_31': 'book_covers/fr-scimath_31.jpg',
+    'fr-scimath_33': 'book_covers/fr-scimath_33.jpg',
+    'fr-scimath_35': 'book_covers/fr-scimath_35.jpg',
+    'fr-scimath_36': 'book_covers/fr-scimath_36.jpg',
+    'fr-scimath_37': 'book_covers/fr-scimath_37.jpg',
+    'fr-scimath_39': 'book_covers/fr-scimath_39.jpg',
+    'fr-scimath_41': 'book_covers/fr-scimath_41.jpg',
+    'fr-scimath_42': 'book_covers/fr-scimath_42.jpg',
+    'fr-scimath_44': 'book_covers/fr-scimath_44.jpg',
+    'fr-scimath_45': 'book_covers/fr-scimath_45.jpg',
+    'fr-scimath_48': 'book_covers/fr-scimath_48.jpg',
+    'fr-scimath_5': 'book_covers/fr-scimath_5.jpg',
+    'fr-scimath_7': 'book_covers/fr-scimath_7.jpg',
+    'fr-scimath_9': 'book_covers/fr-scimath_9.jpg',
+    'hello-mind_10': 'book_covers/hello-mind_10.jpg',
+    'hello-mind_13': 'book_covers/hello-mind_13.jpg',
+    'hello-mind_17': 'book_covers/hello-mind_17.jpg',
+    'hello-mind_18': 'book_covers/hello-mind_18.jpg',
+    'hello-mind_2': 'book_covers/hello-mind_2.jpg',
+    'hello-mind_20': 'book_covers/hello-mind_20.jpg',
+    'hello-mind_21': 'book_covers/hello-mind_21.jpg',
+    'hello-mind_22': 'book_covers/hello-mind_22.jpg',
+    'hello-mind_23': 'book_covers/hello-mind_23.jpg',
+    'hello-mind_24': 'book_covers/hello-mind_24.jpg',
+    'hello-mind_25': 'book_covers/hello-mind_25.jpg',
+    'hello-mind_26': 'book_covers/hello-mind_26.jpg',
+    'hello-mind_27': 'book_covers/hello-mind_27.jpg',
+    'hello-mind_28': 'book_covers/hello-mind_28.jpg',
+    'hello-mind_29': 'book_covers/hello-mind_29.jpg',
+    'hello-mind_3': 'book_covers/hello-mind_3.jpg',
+    'hello-mind_30': 'book_covers/hello-mind_30.jpg',
+    'hello-mind_33': 'book_covers/hello-mind_33.jpg',
+    'hello-mind_34': 'book_covers/hello-mind_34.jpg',
+    'hello-mind_35': 'book_covers/hello-mind_35.jpg',
+    'hello-mind_36': 'book_covers/hello-mind_36.jpg',
+    'hello-mind_37': 'book_covers/hello-mind_37.jpg',
+    'hello-mind_38': 'book_covers/hello-mind_38.jpg',
+    'hello-mind_39': 'book_covers/hello-mind_39.jpg',
+    'hello-mind_4': 'book_covers/hello-mind_4.jpg',
+    'hello-mind_46': 'book_covers/hello-mind_46.jpg',
+    'hello-mind_5': 'book_covers/hello-mind_5.jpg'
   };
   function getBookCover(bid) {
     return lsGet('cover:' + bid) || BUILTIN_BOOK_COVERS[bid] || '';
