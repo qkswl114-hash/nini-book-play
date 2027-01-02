@@ -1,4 +1,5 @@
 const CACHE = 'kids-reading-v22-public';
+/* v22 final: 표지 1장 풀확대 커버 크기 보정 반영 (캐시 갱신용 마커) */
 const ASSETS = [
   "./",
   "./index.html",
