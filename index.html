@@ -374,14 +374,14 @@ button, a, [role="button"], .series-card, .book-row {
   background: var(--mint-soft);
 }
 
-.stat-tile.st-reading.active {
-  border-color: var(--gold);
-  background: var(--gold-soft);
+.stat-tile.st-fav.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
-.stat-tile.st-unread.active {
-  border-color: var(--sky);
-  background: var(--sky-soft);
+.stat-tile.st-reread.active {
+  border-color: var(--gold);
+  background: var(--gold-soft);
 }
 
 .stat-num {
@@ -663,7 +663,6 @@ button, a, [role="button"], .series-card, .book-row {
 }
 
 .spine-badge.done { color: #1E714C; }
-.spine-badge.reading { color: #B4710A; }
 .spine-badge.unread { background: rgba(255,255,255,0.25); color: #FFFFFF; box-shadow: none; }
 
 .spine-title {
@@ -1278,7 +1277,7 @@ button, a, [role="button"], .series-card, .book-row {
 
 .status-seg {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 
@@ -1293,7 +1292,6 @@ button, a, [role="button"], .series-card, .book-row {
 }
 
 .status-opt.active.s-unread { border-color: var(--sky); background: var(--sky-soft); color: var(--sky); }
-.status-opt.active.s-reading { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
 .status-opt.active.s-done { border-color: var(--mint); background: var(--mint-soft); color: var(--mint); }
 
 .color-row {
@@ -2169,10 +2167,9 @@ button, a, [role="button"], .series-card, .book-row {
 
 /* Series drill-down status filter chips */
 .drill-filters {
-  display: flex; gap: 6px; overflow-x: auto; margin-top: 10px;
-  scrollbar-width: none; min-width: 0;
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+  min-width: 0;
 }
-.drill-filters::-webkit-scrollbar { display: none; }
 .drill-chip {
   flex: 0 0 auto; min-height: 44px; padding: 0 13px; border-radius: 999px;
   background: var(--surface-2); border: 1px solid var(--line);
@@ -3222,6 +3219,100 @@ button, a, [role="button"], .series-card, .book-row {
   font-size: 13px;
   text-align: center;
 }
+
+/* ===== v22: 4칸 개편 · 오늘 독서 크게 보기 (갤러리 + 1장 풀확대) ===== */
+.dbc-head-btn { gap: 6px; }
+.dbc-head-main { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.dbc-big-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.dbc-big-pill .glyph { width: 13px; height: 13px; }
+.dbc-head-btn:active .dbc-big-pill { opacity: 0.72; }
+.row-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.row-badge.fav { background: var(--accent-soft); color: var(--accent); }
+.row-badge.reread { background: var(--gold-soft); color: var(--gold); }
+
+/* 날짜별 크게 보기 갤러리 (모달 시트 안) */
+.big-gallery { margin: -2px 0 0; }
+.bg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.bg-date { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bg-sub { display: flex; align-items: center; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+.bg-count { font-size: 14px; font-weight: 800; color: var(--accent); }
+.bg-badge { font-size: 11px; font-weight: 800; color: var(--ink-3); background: var(--surface-2); border-radius: 999px; padding: 2px 8px; letter-spacing: 0.01em; white-space: nowrap; }
+.bg-close { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+.bg-grid { display: grid; gap: 12px; }
+.bg-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bg-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bg-tile { display: flex; flex-direction: column; gap: 6px; text-align: left; min-width: 0; border-radius: 16px; padding: 0; background: transparent; transition: transform 0.12s ease; }
+.bg-tile:active { transform: scale(0.97); }
+.bg-cover { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(176, 98, 128, 0.18); }
+.bg-grid.cols-3 .bg-cover { border-radius: 12px; }
+.bg-cover img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
+.bg-cover.is-swatch { display: flex; align-items: center; justify-content: center; padding: 8px; color: #FFFFFF; font-size: 13px; font-weight: 800; text-align: center; word-break: keep-all; }
+.bg-title { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.3; word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bg-grid.cols-3 .bg-title { font-size: 12px; }
+.bg-tags { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-height: 18px; }
+.bg-tag { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 6px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.bg-tag.fav { background: var(--accent-soft); color: var(--accent); }
+.bg-tag.reread { background: var(--gold-soft); color: var(--gold); }
+.bg-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.bg-col-row { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.bg-col-btn { min-height: 40px; min-width: 44px; padding: 0 12px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.bg-col-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(176, 98, 128, 0.14); }
+.bg-act-btn { min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.bg-act-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.bg-act-btn:active, .bg-col-btn:active { transform: scale(0.97); }
+
+/* 1장 풀확대 라이트박스 (갤러리 위에 겹침, body 잠금은 갤러리 모달이 담당) */
+.big-lb {
+  position: fixed; inset: 0; z-index: 95; display: none;
+  flex-direction: column; align-items: center;
+  background: rgba(24, 14, 20, 0.94);
+  color: #FFFFFF;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 14px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+.big-lb.open { display: flex; animation: fadeIn 0.16s ease; }
+.lb-top { width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lb-counter { font-size: 13px; font-weight: 800; color: rgba(255,255,255,0.86); font-variant-numeric: tabular-nums; }
+.lb-close { min-width: 44px; min-height: 44px; border-radius: 50%; background: rgba(255,255,255,0.16); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; }
+.lb-close .glyph { width: 20px; height: 20px; }
+.lb-stage { width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 0 4px; }
+.lb-nav { flex-shrink: 0; width: 44px; height: 64px; border-radius: 14px; background: rgba(255,255,255,0.14); color: #FFFFFF; font-size: 20px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.lb-nav.is-disabled { opacity: 0.28; }
+.lb-cover-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.lb-cover { display: block; max-width: 100%; max-height: min(58vh, 500px); width: auto; height: auto; object-fit: contain; border-radius: 16px; box-shadow: 0 14px 40px rgba(0,0,0,0.55); background: #2C2128; }
+.lb-swatch { width: 68%; aspect-ratio: 3 / 4; max-height: 52vh; border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 12px; text-align: center; font-size: 16px; font-weight: 800; color: #FFFFFF; word-break: keep-all; }
+.lb-info { width: 100%; max-width: 560px; text-align: center; margin-top: 10px; }
+.lb-title { font-family: var(--font-display); font-size: 20px; line-height: 1.28; color: #FFFFFF; word-break: keep-all; }
+.lb-series { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.72); }
+.lb-meta { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.lb-chip { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.16); color: #FFFFFF; white-space: nowrap; }
+.lb-chip.fav { background: rgba(240, 126, 164, 0.34); color: #FFE3EC; }
+.lb-chip.reread { background: rgba(242, 201, 107, 0.28); color: #FFEBB8; }
+.lb-actions { width: 100%; max-width: 560px; margin-top: 14px; display: flex; gap: 8px; }
+.lb-detail-btn { flex: 1; min-height: 48px; border-radius: 14px; background: #FFFFFF; color: #3C2B33; font-size: 14px; font-weight: 800; }
+.lb-close-btn { min-height: 48px; padding: 0 18px; border-radius: 14px; background: rgba(255,255,255,0.16); color: #FFFFFF; font-size: 14px; font-weight: 800; }
+.lb-detail-btn:active, .lb-close-btn:active, .lb-nav:active { transform: scale(0.97); }
 </style>
 </head>
 <body>
@@ -3245,6 +3336,7 @@ button, a, [role="button"], .series-card, .book-row {
   <symbol id="glyph-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></symbol>
   <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9C.5 8 3.2 4 7 4c2.1 0 3.7 1.1 5 2.8C13.3 5.1 14.9 4 17 4c3.8 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z" fill="currentColor" stroke="currentColor"/></symbol>
   <symbol id="glyph-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.44 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z" fill="currentColor" stroke="currentColor"/></symbol>
+  <symbol id="glyph-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
 </svg>
 <div class="app">
   <header class="topbar">
@@ -3306,24 +3398,24 @@ button, a, [role="button"], .series-card, .book-row {
       <div class="summary-stats">
         <button type="button" class="stat-tile active" data-status="all">
           <span class="stat-num" id="statAll">0</span>
-          <span class="stat-label">보유 책</span>
+          <span class="stat-label">전체</span>
         </button>
         <button type="button" class="stat-tile st-done" data-status="done">
           <span class="stat-num" id="statDone">0</span>
-          <span class="stat-label">다 읽음</span>
+          <span class="stat-label">읽은 책</span>
         </button>
-        <button type="button" class="stat-tile st-reading" data-status="reading">
-          <span class="stat-num" id="statReading">0</span>
-          <span class="stat-label">읽는 중</span>
+        <button type="button" class="stat-tile st-fav" data-status="fav">
+          <span class="stat-num" id="statFav">0</span>
+          <span class="stat-label">좋아함</span>
         </button>
-        <button type="button" class="stat-tile st-unread" data-status="unread">
-          <span class="stat-num" id="statUnread">0</span>
-          <span class="stat-label">안 읽음</span>
+        <button type="button" class="stat-tile st-reread" data-status="reread">
+          <span class="stat-num" id="statReread">0</span>
+          <span class="stat-label">재독</span>
         </button>
       </div>
       <div class="summary-progress">
         <div class="progress-track"><div class="progress-fill" id="shelfBar" style="width:0%"></div></div>
-        <span class="progress-pct" id="shelfPct">0% 완독</span>
+        <span class="progress-pct" id="shelfPct">0% 읽음</span>
       </div>
       <div class="summary-actions">
         <button type="button" class="mini-cta primary" id="btnPickRandom">
@@ -3526,6 +3618,9 @@ button, a, [role="button"], .series-card, .book-row {
   <div class="sheet" id="modalSheet" role="dialog" aria-modal="true"></div>
 </div>
 
+<!-- v22: 표지 1장 풀확대 라이트박스 (크게 보기 갤러리 위에 겹쳐 열림) -->
+<div class="big-lb" id="bigLb" role="dialog" aria-modal="true" aria-label="표지 크게 보기 1장"></div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -3542,6 +3637,22 @@ button, a, [role="button"], .series-card, .book-row {
   var seriesList = [];   // merged builtin + custom series
   var books = [];        // merged builtin + custom books with user state
   var filterStatus = 'all';
+  /* ===== v22: 읽은 책·좋아함·재독 단일 판정 (읽는 중 단계 제거 — 레거시 'reading'은 안 읽음으로 안전 취급) ===== */
+  function isReadBook(b) {
+    if (!b) return false;
+    return b.status === 'done' || (b.readCount || 0) >= 1;
+  }
+  function isFavBook(b) { return !!(b && b.fav); }
+  function isRereadBook(b) { return !!b && (b.readCount || 0) >= 2; }
+  function isUnreadBook(b) { return !isReadBook(b); }
+  function emptyFilterMessage(st, hasQuery) {
+    if (hasQuery) return '조건에 맞는 책이 없어요.';
+    if (st === 'fav') return '아직 좋아한 책이 없어요. 책 상세에서 하트(♡)를 누르면 여기에 모여요!';
+    if (st === 'reread') return '아직 재독한 책이 없어요. 2번 이상 읽은 책이 여기에 모여요!';
+    if (st === 'done') return '아직 읽은 책이 없어요. 책 옆 동그라미를 누르면 읽은 책으로 표시돼요!';
+    if (st === 'unread') return '모든 책을 읽었어요!';
+    return '조건에 맞는 책이 없어요.';
+  }
   var filterCat = '전체';
   var searchText = '';
   var viewMode = sessionGet('viewMode', 'sets'); // 'sets' | 'list' | 'shelf'
@@ -4340,26 +4451,27 @@ button, a, [role="button"], .series-card, .book-row {
       ageText.textContent = '생일을 입력하면 나이를 보여 드려요';
     }
     var activeBooks = getActiveBooks();
-    var doneCnt = activeBooks.filter(function(b) { return b.status === 'done'; }).length;
-    document.getElementById('appSub').textContent = '전집 ' + getActiveSeries().length + '종 · 총 ' + activeBooks.length + '권 중 ' + doneCnt + '권 완독';
+    var doneCnt = activeBooks.filter(isReadBook).length;
+    document.getElementById('appSub').textContent = '전집 ' + getActiveSeries().length + '종 · 총 ' + activeBooks.length + '권 중 ' + doneCnt + '권 읽음';
   }
 
   function renderSummary() {
     var active = getActiveBooks();
     var total = active.length;
-    var done = 0, reading = 0, unread = 0;
+    var done = 0, fav = 0, reread = 0;
     for (var i = 0; i < active.length; i++) {
-      if (active[i].status === 'done') done++;
-      else if (active[i].status === 'reading') reading++;
-      else unread++;
+      var ab = active[i];
+      if (isReadBook(ab)) done++;
+      if (isFavBook(ab)) fav++;
+      if (isRereadBook(ab)) reread++;
     }
     document.getElementById('statAll').textContent = total;
     document.getElementById('statDone').textContent = done;
-    document.getElementById('statReading').textContent = reading;
-    document.getElementById('statUnread').textContent = unread;
+    document.getElementById('statFav').textContent = fav;
+    document.getElementById('statReread').textContent = reread;
     var pct = total ? Math.round((done / total) * 100) : 0;
     document.getElementById('shelfBar').style.width = pct + '%';
-    document.getElementById('shelfPct').textContent = pct + '% 완독';
+    document.getElementById('shelfPct').textContent = pct + '% 읽음';
     document.querySelectorAll('.stat-tile').forEach(function(t) {
       t.classList.toggle('active', t.getAttribute('data-status') === filterStatus);
     });
@@ -4419,7 +4531,11 @@ button, a, [role="button"], .series-card, .book-row {
     return books.filter(function(b) {
       if (limitSeriesId && b.seriesId !== limitSeriesId) return false;
       if (!limitSeriesId && isBookArchived(b)) return false;
-      if (filterStatus !== 'all' && b.status !== filterStatus) return false;
+      if (filterStatus === 'done' && !isReadBook(b)) return false;
+      else if (filterStatus === 'fav' && !isFavBook(b)) return false;
+      else if (filterStatus === 'reread' && !isRereadBook(b)) return false;
+      else if (filterStatus === 'unread' && !isUnreadBook(b)) return false;
+      else if (filterStatus === 'reading' && !isUnreadBook(b)) return false; /* v22: 레거시 '읽는 중' 필터 방어 */
       if (filterCat === '⭐ 찜한 책' && !b.fav) return false;
       if (filterCat !== '전체' && filterCat !== '⭐ 찜한 책' && b.category !== filterCat) return false;
       if (q && !matchesBookSearch(b, q, true)) return false;
@@ -4428,8 +4544,10 @@ button, a, [role="button"], .series-card, .book-row {
   }
 
   function renderBookRowHtml(b, showSeries) {
-    var statusLabel = b.status === 'done' ? '다 읽음' : (b.status === 'reading' ? '읽는 중' : '안 읽음');
-    var iconName = b.status === 'reading' ? 'clock' : 'check';
+    var readNow = isReadBook(b);
+    var statusKey = readNow ? 'done' : 'unread';
+    var statusLabel = readNow ? '읽은 책' : '안 읽음';
+    var iconName = readNow ? 'check' : 'circle';
     var lrDays = b.lastRead ? daysSince(b.lastRead) : null;
     var bCover = getBookCover(b.id);
     /* v16: 전집 상세 안에서도 개별 표지가 없는 책은 전집 대표 표지라도 보이게 (개별 표지 우선) */
@@ -4440,7 +4558,7 @@ button, a, [role="button"], .series-card, .book-row {
           ? '<img class="row-thumb mini-sq" src="' + sCover + '" alt="" loading="lazy" decoding="async">'
           : '<span class="row-swatch" style="background:' + esc(b.color || '#3E73A8') + '"></span>');
     return '<div class="book-row">' +
-      '<button type="button" class="row-check ' + b.status + '" data-toggle="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 읽음 상태 바꾸기">' +
+      '<button type="button" class="row-check ' + statusKey + '" data-toggle="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 읽음 상태 바꾸기">' +
         '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + iconName + '"></use></svg>' +
       '</button>' +
       visual +
@@ -4450,9 +4568,10 @@ button, a, [role="button"], .series-card, .book-row {
           (b.fav ? '<svg class="glyph" style="width:14px;height:14px;color:#E04B4B;" aria-hidden="true"><use href="#glyph-heart"></use></svg>' : '') +
         '</div>' +
         '<div class="row-meta">' +
-          '<span class="row-status-pill ' + b.status + '">' + statusLabel + '</span>' +
+          '<span class="row-status-pill ' + statusKey + '">' + statusLabel + '</span>' +
           (showSeries ? ('<span>' + esc(b.seriesName || '단행본') + '</span>') : (b.num ? ('<span>' + b.num + '권</span>') : '')) +
-          (b.readCount > 0 ? ('<span>' + b.readCount + '번 읽음</span>') : '') +
+          (isFavBook(b) ? '<span class="row-badge fav">♥ 좋아함</span>' : '') +
+          (isRereadBook(b) ? ('<span class="row-badge reread">재독 ' + b.readCount + '회</span>') : (b.readCount > 0 ? ('<span>' + b.readCount + '번 읽음</span>') : '')) +
           (lrDays !== null ? ('<span class="row-last' + (lrDays >= 30 ? ' warn30' : (lrDays >= 14 ? ' warn14' : '')) + '">' + (lrDays === 0 ? '오늘 독서' : lrDays + '일 전 독서') + '</span>') : '') +
         '</div>' +
       '</button>' +
@@ -4474,10 +4593,9 @@ button, a, [role="button"], .series-card, .book-row {
 
   function pickUnreadRecos(n) {
     n = n || 3;
-    var pool = books.filter(function(b) { return !isBookArchived(b) && b.status === 'unread'; });
-    if (pool.length < n) books.forEach(function(b) { if (!isBookArchived(b) && b.status === 'reading') pool.push(b); });
+    var pool = books.filter(function(b) { return !isBookArchived(b) && isUnreadBook(b); });
     if (pool.length < n) {
-      books.filter(function(b) { return !isBookArchived(b) && b.status === 'done'; })
+      books.filter(function(b) { return !isBookArchived(b) && isReadBook(b); })
         .sort(function(a, b) { return (a.lastRead || '') < (b.lastRead || '') ? -1 : ((a.lastRead || '') > (b.lastRead || '') ? 1 : 0); })
         .forEach(function(b) { if (pool.indexOf(b) === -1) pool.push(b); });
     }
@@ -4529,8 +4647,8 @@ button, a, [role="button"], .series-card, .book-row {
       if (isSeriesArchived(s.id)) return;
       var sb = books.filter(function(b) { return b.seriesId === s.id; });
       if (!sb.length) return;
-      var un = sb.filter(function(b) { return b.status === 'unread'; }).length;
-      var dn = sb.filter(function(b) { return b.status === 'done'; }).length;
+      var un = sb.filter(isUnreadBook).length;
+      var dn = sb.filter(isReadBook).length;
       if (un > 0) setStats.push({ s: s, total: sb.length, unread: un, done: dn, pct: Math.round((dn / sb.length) * 100) });
     });
     setStats.sort(function(a, b) { return (b.unread - a.unread) || (a.pct - b.pct); });
@@ -4747,8 +4865,7 @@ button, a, [role="button"], .series-card, .book-row {
       });
       var cards = filteredSeries.map(function(s) {
         var sb = books.filter(function(b) { return b.seriesId === s.id; });
-        var sd = sb.filter(function(b) { return b.status === 'done'; }).length;
-        var sr = sb.filter(function(b) { return b.status === 'reading'; }).length;
+        var sd = sb.filter(isReadBook).length;
         var sp = sb.length ? Math.round((sd / sb.length) * 100) : 0;
         var cov = getSeriesCover(s.id);
         var topVisual = cov
@@ -4761,7 +4878,7 @@ button, a, [role="button"], .series-card, .book-row {
             '<div class="series-name">' + esc(s.name) + '</div>' +
             '<div class="series-pub">' + esc(s.pub || '') + '</div>' +
             '<div class="series-prog-row">' +
-              '<span>' + sd + ' / ' + sb.length + '권' + (sr ? (' · 읽는중 ' + sr) : '') + '</span>' +
+              '<span>' + sd + ' / ' + sb.length + '권</span>' +
               '<span>' + sp + '%</span>' +
             '</div>' +
             '<div class="series-mini-track"><div class="series-mini-fill" style="width:' + sp + '%; background:' + esc(s.color || '#3E73A8') + '"></div></div>' +
@@ -4770,7 +4887,7 @@ button, a, [role="button"], .series-card, .book-row {
       }).join('');
 
       if (singles.length && (filterCat === '전체' || (filterCat === '⭐ 찜한 책' && singles.some(function(b) { return b.fav; })))) {
-        var sDone = singles.filter(function(b) { return b.status === 'done'; }).length;
+        var sDone = singles.filter(isReadBook).length;
         var sPct = Math.round((sDone / singles.length) * 100);
         cards += '<button type="button" class="series-card" data-open-set="single">' +
           '<div class="series-spine-bar" style="background:#4E5D6C"></div>' +
@@ -4832,16 +4949,17 @@ button, a, [role="button"], .series-card, .book-row {
         : seriesList.find(function(s) { return s.id === openSeriesId; });
       if (!curSet) { openSeriesId = ''; renderShelf(); return; }
       var setBooksAll = books.filter(function(b) { return b.seriesId === openSeriesId; });
-      var setDone = setBooksAll.filter(function(b) { return b.status === 'done'; }).length;
+      var setDone = setBooksAll.filter(isReadBook).length;
       var setPct = setBooksAll.length ? Math.round((setDone / setBooksAll.length) * 100) : 0;
       var setCounts = {
         all: setBooksAll.length,
-        unread: setBooksAll.filter(function(b) { return b.status === 'unread'; }).length,
-        reading: setBooksAll.filter(function(b) { return b.status === 'reading'; }).length,
-        done: setDone
+        unread: setBooksAll.filter(isUnreadBook).length,
+        done: setDone,
+        fav: setBooksAll.filter(isFavBook).length,
+        reread: setBooksAll.filter(isRereadBook).length
       };
       var drillFilters = '<div class="drill-filters" role="group" aria-label="읽기 상태 필터">' +
-        [['all', '전체'], ['unread', '안 읽음'], ['reading', '읽는 중'], ['done', '다 읽음']].map(function(p) {
+        [['all', '전체'], ['done', '읽은 책'], ['fav', '좋아함'], ['reread', '재독'], ['unread', '안 읽음']].map(function(p) {
           return '<button type="button" class="drill-chip' + (filterStatus === p[0] ? ' active' : '') + '" data-drill-st="' + p[0] + '">' + p[1] + ' ' + setCounts[p[0]] + '</button>';
         }).join('') +
       '</div>';
@@ -4876,7 +4994,7 @@ button, a, [role="button"], .series-card, .book-row {
 
       var bodyHtml = list.length
         ? ('<div class="book-list">' + list.map(function(b) { return renderBookRowHtml(b, false); }).join('') + '</div>')
-        : '<div class="empty-box"><p>조건에 맞는 책이 없어요.</p></div>';
+        : '<div class="empty-box"><p>' + esc(emptyFilterMessage(filterStatus, !!q)) + '</p></div>';
 
       box.innerHTML = headHtml + bodyHtml;
       document.getElementById('btnBackSets').addEventListener('click', function() {
@@ -4943,7 +5061,7 @@ button, a, [role="button"], .series-card, .book-row {
     if (!list.length) {
       var archMatches = 0;
       if (q) archMatches = books.filter(function(b) { return isBookArchived(b) && matchesBookSearch(b, q, true); }).length;
-      box.innerHTML = '<div class="empty-box"><p>조건에 맞는 책이 없어요.</p>' +
+      box.innerHTML = '<div class="empty-box"><p>' + esc(emptyFilterMessage(filterStatus, !!q)) + '</p>' +
         (archMatches ? ('<p class="empty-arch-hint">보관함에 있는 책 ' + archMatches + '권이 있어요. 보관함에서 복원하면 여기서도 찾을 수 있어요.</p>' +
           '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">' +
             '<button type="button" class="btn-inline-sm" id="emptyOpenArchive">보관함 보기</button>' +
@@ -4975,12 +5093,14 @@ button, a, [role="button"], .series-card, .book-row {
     var cap = (viewMode === 'shelf') ? 60 : 80;
     var shown = list.slice(0, cap);
 
-    /* v16: 다 읽음 필터일 때 표지 / 목록 토글 (기본 목록 유지) */
+    /* v16→v22: 읽은 책·좋아함·재독 필터일 때 표지 / 목록 토글 (기본 목록 유지) */
     var doneBar = '';
-    if (filterStatus === 'done') {
+    var DONE_BAR_TEXT = { done: ['읽은 책', '읽은 책'], fav: ['좋아함', '좋아한 책'], reread: ['재독', '재독한 책'] };
+    var barInfo = DONE_BAR_TEXT[filterStatus];
+    if (barInfo) {
       doneBar = '<div class="shelf-done-bar" id="shelfDoneBar">' +
-        '<span class="shelf-done-count">다 읽은 책 ' + list.length + '권</span>' +
-        '<div class="seg-toggle" role="group" aria-label="다 읽은 책 보기 방식">' +
+        '<span class="shelf-done-count">' + barInfo[1] + ' ' + list.length + '권</span>' +
+        '<div class="seg-toggle" role="group" aria-label="' + barInfo[0] + ' 보기 방식">' +
           '<button type="button" class="seg-btn' + (shelfDoneView === 'cover' ? ' active' : '') + '" data-shelf-done-view="cover" aria-pressed="' + (shelfDoneView === 'cover' ? 'true' : 'false') + '">표지</button>' +
           '<button type="button" class="seg-btn' + (shelfDoneView === 'list' ? ' active' : '') + '" data-shelf-done-view="list" aria-pressed="' + (shelfDoneView === 'list' ? 'true' : 'false') + '">목록</button>' +
         '</div>' +
@@ -4990,7 +5110,7 @@ button, a, [role="button"], .series-card, .book-row {
           '<div class="dbc-card dbc-plain"><div class="dbc-grid">' + list.map(dbcTileHtml).join('') + '</div></div>';
         bindDbcActions(box);
         bindShelfDoneToggle(box);
-        hint.textContent = '다 읽은 책 ' + list.length + '권을 표지 그리드로 모아 봤어요.';
+        hint.textContent = barInfo[1] + ' ' + list.length + '권을 표지 그리드로 모아 봤어요.';
         return;
       }
     }
@@ -5002,10 +5122,12 @@ button, a, [role="button"], .series-card, .book-row {
       box.innerHTML = doneBar + '<div class="shelf-unit">' + rows.map(function(row) {
         var spines = row.map(function(b, idx) {
           var h = 118 + ((b.title.length * 7 + idx * 11) % 30);
-          var badgeIcon = b.status === 'done' ? 'check' : (b.status === 'reading' ? 'clock' : 'circle');
-          return '<button type="button" class="book-spine is-' + b.status + '" data-open="' + esc(b.id) + '" style="background:' + esc(b.color || '#3E73A8') + '; height:' + h + 'px;">' +
+          var spineRead = isReadBook(b);
+          var spineKey = spineRead ? 'done' : 'unread';
+          var badgeIcon = spineRead ? 'check' : 'circle';
+          return '<button type="button" class="book-spine is-' + spineKey + '" data-open="' + esc(b.id) + '" style="background:' + esc(b.color || '#3E73A8') + '; height:' + h + 'px;">' +
             (b.fav ? '<svg class="spine-fav" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.5 8 3.2 4 7 4c2.1 0 3.7 1.1 5 2.8C13.3 5.1 14.9 4 17 4c3.8 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg>' : '') +
-            '<span class="spine-badge ' + b.status + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-' + badgeIcon + '"></use></svg></span>' +
+            '<span class="spine-badge ' + spineKey + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-' + badgeIcon + '"></use></svg></span>' +
             '<span class="spine-title">' + esc(b.title) + '</span>' +
             '<span class="spine-count">' + (b.readCount > 0 ? (b.readCount + '회') : '새책') + '</span>' +
           '</button>';
@@ -5022,19 +5144,35 @@ button, a, [role="button"], .series-card, .book-row {
       : ('총 ' + list.length + '권 검색됨');
   }
 
+  /* v22: '읽은 책 → 안 읽음' 되돌림 — 안 읽음 상태로 정리(오늘 체크돼 있으면 오늘 rlog도 함께 해제) */
+  function rollbackBookToUnread(b) {
+    var tk = todayKey();
+    b.status = 'unread';
+    b.readCount = 0;
+    b.lastRead = '';
+    if (rlogHas(tk, b.id)) {
+      setRlog(tk, getRlog(tk).filter(function(e) { return e.id !== b.id; }));
+      syncStreakForDate(tk);
+    }
+  }
+  /* v22: 안 읽음 ↔ 읽은 책 2단계 즉시 토글 ('읽는 중' 단계 제거) */
   function cycleBookStatus(id) {
     var b = books.find(function(x) { return x.id === id; });
     if (!b) return;
-    if (b.status === 'unread') { b.status = 'reading'; showToast('읽는 중으로 표시했어요'); }
-    else if (b.status === 'reading') {
+    var tk = todayKey();
+    if (isReadBook(b)) {
+      rollbackBookToUnread(b);
+      saveBook(b);
+      showToast('안 읽음으로 돌렸어요');
+    } else {
       b.status = 'done';
-      if (b.readCount < 1) b.readCount = 1;
-      b.lastRead = todayKey();
+      if ((b.readCount || 0) < 1) b.readCount = 1;
+      b.lastRead = tk;
       markDayRead();
-      addToRlogOnly(b.id, todayKey());
-      showToast('다 읽었어요! 칭찬 스티커가 하나 열렸어요');
-    } else { b.status = 'unread'; showToast('안 읽음으로 돌렸어요'); }
-    saveBook(b);
+      addToRlogOnly(b.id, tk);
+      saveBook(b);
+      showToast('읽은 책으로 표시했어요! 칭찬 스티커가 하나 열렸어요');
+    }
     var keepY = window.scrollY || window.pageYOffset || 0;
     renderShelf();
     renderTree();
@@ -5085,6 +5223,34 @@ button, a, [role="button"], .series-card, .book-row {
   }
   document.getElementById('modalOverlay').addEventListener('click', function(e) {
     if (e.target.id === 'modalOverlay') closeModal();
+  });
+
+  /* v22: 크게 보기 라이트박스 — 스와이프(좌우)·배경 탭 닫기, ESC는 라이트박스 → 모달 순서로 닫기 */
+  (function() {
+    var lbEl = document.getElementById('bigLb');
+    if (!lbEl) return;
+    var lbSx = 0, lbSy = 0;
+    lbEl.addEventListener('touchstart', function(e) {
+      var t = e.touches && e.touches[0];
+      if (!t) return;
+      lbSx = t.clientX; lbSy = t.clientY;
+    }, { passive: true });
+    lbEl.addEventListener('touchend', function(e) {
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - lbSx, dy = t.clientY - lbSy;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) bigLightboxMove(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    lbEl.addEventListener('click', function(e) {
+      if (e.target && e.target.id === 'bigLb') closeBigLightbox();
+    });
+  })();
+  document.addEventListener('keydown', function(e) {
+    if (!e) return;
+    if (e.key !== 'Escape' && e.key !== 'Esc' && e.keyCode !== 27) return;
+    if (bigLightboxOpen()) { closeBigLightbox(); return; }
+    var ov = document.getElementById('modalOverlay');
+    if (ov && ov.classList.contains('open')) closeModal();
   });
 
   /* ===== 전집 추가 / 수정 / 삭제 모달 ===== */
@@ -5231,7 +5397,7 @@ button, a, [role="button"], .series-card, .book-row {
   function openBookDetail(id) {
     var b = books.find(function(x) { return x.id === id; });
     if (!b) return;
-    var tempStatus = b.status, tempRating = b.rating || 0, tempFav = !!b.fav, tempReads = b.readCount || 0;
+    var tempStatus = isReadBook(b) ? 'done' : 'unread', tempRating = b.rating || 0, tempFav = !!b.fav, tempReads = b.readCount || 0;
     var tempToday = rlogHas(todayKey(), b.id);
     var tempCover = getBookCover(b.id);
     var refSetCover = getSeriesCover(b.seriesId);
@@ -5264,8 +5430,7 @@ button, a, [role="button"], .series-card, .book-row {
         '<div class="form-group"><span class="field-label">읽기 상태</span>' +
           '<div class="status-seg">' +
             '<button type="button" class="status-opt s-unread' + (tempStatus === 'unread' ? ' active' : '') + '" data-st="unread">안 읽음</button>' +
-            '<button type="button" class="status-opt s-reading' + (tempStatus === 'reading' ? ' active' : '') + '" data-st="reading">읽는 중</button>' +
-            '<button type="button" class="status-opt s-done' + (tempStatus === 'done' ? ' active' : '') + '" data-st="done">다 읽음</button>' +
+            '<button type="button" class="status-opt s-done' + (tempStatus === 'done' ? ' active' : '') + '" data-st="done">읽은 책</button>' +
           '</div></div>' +
         '<div class="detail-lastread">' + lastReadStr + '</div>' +
         '<div class="form-group"><button type="button" class="daily-toggle-btn' + (tempToday ? ' on' : '') + '" id="mTodayToggle" aria-pressed="' + (tempToday ? 'true' : 'false') + '">' +
@@ -5319,7 +5484,12 @@ button, a, [role="button"], .series-card, .book-row {
         });
       }
       document.querySelectorAll('[data-st]').forEach(function(btn) {
-        btn.addEventListener('click', function() { tempStatus = btn.getAttribute('data-st'); if (tempStatus === 'done' && tempReads < 1) tempReads = 1; draw(); });
+        btn.addEventListener('click', function() {
+          tempStatus = btn.getAttribute('data-st');
+          if (tempStatus === 'done' && tempReads < 1) tempReads = 1;
+          if (tempStatus === 'unread') tempReads = 0;
+          draw();
+        });
       });
       document.querySelectorAll('[data-star]').forEach(function(btn) {
         btn.addEventListener('click', function() { var n = parseInt(btn.getAttribute('data-star'), 10); tempRating = (tempRating === n) ? 0 : n; draw(); });
@@ -5333,7 +5503,7 @@ button, a, [role="button"], .series-card, .book-row {
         }
         draw();
       });
-      document.getElementById('rMinus').addEventListener('click', function() { tempReads = Math.max(0, tempReads - 1); draw(); });
+      document.getElementById('rMinus').addEventListener('click', function() { tempReads = Math.max(0, tempReads - 1); if (tempReads === 0) tempStatus = 'unread'; draw(); });
       document.getElementById('rPlus').addEventListener('click', function() { tempReads++; if (tempStatus === 'unread') tempStatus = 'done'; draw(); });
       document.getElementById('mEdit').addEventListener('click', function() { openBookForm(b, b.seriesId); });
       document.getElementById('mDel').addEventListener('click', function() {
@@ -5343,12 +5513,27 @@ button, a, [role="button"], .series-card, .book-row {
       });
       document.getElementById('mSave').addEventListener('click', function() {
         var tk = todayKey();
-        var wasDone = b.status === 'done';
+        var wasDone = isReadBook(b);
+        var prevReads = b.readCount || 0;
+        if (tempStatus === 'unread') tempReads = 0;
+        if (tempStatus === 'done' && tempReads < 1) tempReads = 1;
         var changedToDone = tempStatus === 'done' && !wasDone;
-        var countIncreased = tempReads > (b.readCount || 0);
+        var countIncreased = tempReads > prevReads;
         var wasLoggedToday = rlogHas(tk, b.id);
         b.status = tempStatus; b.rating = tempRating; b.fav = tempFav; b.readCount = tempReads;
         b.memo = document.getElementById('mMemo').value.trim();
+        if (tempStatus === 'unread') {
+          /* v22: 안 읽음으로 저장 → 읽은 횟수·최근 날짜 정리, 오늘 체크돼 있으면 함께 해제 */
+          b.lastRead = '';
+          if (wasLoggedToday) {
+            setRlog(tk, getRlog(tk).filter(function(e) { return e.id !== b.id; }));
+            syncStreakForDate(tk);
+          }
+          saveBook(b);
+          renderShelf(); renderTree(); closeModal();
+          showToast('안 읽음으로 저장했어요');
+          return;
+        }
         if (tempStatus === 'done' && (changedToDone || countIncreased || tempToday)) {
           b.lastRead = tk;
           markDayRead();
@@ -5375,7 +5560,7 @@ button, a, [role="button"], .series-card, .book-row {
     var sid = existing ? existing.seriesId : (targetSeriesId || openSeriesId || 'single');
     var targetSet = seriesList.find(function(s) { return s.id === sid; });
     var color = existing ? existing.color : (targetSet ? targetSet.color : BOOK_COLORS[books.length % BOOK_COLORS.length]);
-    var status = existing ? existing.status : 'unread';
+    var status = existing ? (isReadBook(existing) ? 'done' : 'unread') : 'unread';
     var cat = existing ? existing.category : (targetSet ? targetSet.category : '그림책');
     var catOpts = ['그림책', '전래·명작', '자연·과학', '생활·인성', '영어'];
     var setOpts = '<option value="single"' + (sid === 'single' ? ' selected' : '') + '>따로 추가한 단행본</option>' +
@@ -5394,8 +5579,7 @@ button, a, [role="button"], .series-card, .book-row {
       '<div class="form-group"><span class="field-label">읽기 상태</span>' +
         '<div class="status-seg">' +
           '<button type="button" class="status-opt s-unread' + (status === 'unread' ? ' active' : '') + '" data-fst="unread">안 읽음</button>' +
-          '<button type="button" class="status-opt s-reading' + (status === 'reading' ? ' active' : '') + '" data-fst="reading">읽는 중</button>' +
-          '<button type="button" class="status-opt s-done' + (status === 'done' ? ' active' : '') + '" data-fst="done">다 읽음</button>' +
+          '<button type="button" class="status-opt s-done' + (status === 'done' ? ' active' : '') + '" data-fst="done">읽은 책</button>' +
         '</div></div>' +
       '<div class="form-group"><span class="field-label">책등 색상</span><div class="color-row">' +
         BOOK_COLORS.map(function(c) { return '<button type="button" class="color-swatch' + (c === color ? ' active' : '') + '" data-col="' + c + '" style="background:' + c + '" aria-label="색상 선택"></button>'; }).join('') +
@@ -5419,14 +5603,18 @@ button, a, [role="button"], .series-card, .book-row {
       var author = document.getElementById('fAuthor').value.trim();
       var chosenCat = document.getElementById('fCat').value;
       if (existing) {
-        var wasDone = existing.status === 'done';
+        var wasDone = isReadBook(existing);
         existing.title = title; existing.author = author; existing.category = chosenCat;
         existing.status = status; existing.color = color;
-        if (status === 'done' && (existing.readCount || 0) < 1) existing.readCount = 1;
-        if (status === 'done' && !wasDone) {
-          existing.lastRead = todayKey();
-          markDayRead();
-          addToRlogOnly(existing.id, todayKey());
+        if (status === 'unread') {
+          rollbackBookToUnread(existing);
+        } else {
+          if ((existing.readCount || 0) < 1) existing.readCount = 1;
+          if (!wasDone) {
+            existing.lastRead = todayKey();
+            markDayRead();
+            addToRlogOnly(existing.id, todayKey());
+          }
         }
         saveBook(existing); showToast('책 정보를 고쳤어요');
       } else {
@@ -5452,7 +5640,7 @@ button, a, [role="button"], .series-card, .book-row {
     var pool = books.filter(function(b) {
       if (isBookArchived(b)) return false;
       if (openSeriesId && b.seriesId !== openSeriesId) return false;
-      return b.status === 'unread';
+      return isUnreadBook(b);
     });
     if (!pool.length) pool = books.filter(function(b) {
       if (isBookArchived(b)) return false;
@@ -5470,7 +5658,7 @@ button, a, [role="button"], .series-card, .book-row {
         '<div style="background:var(--accent-soft); border-radius:16px; padding:22px 16px; text-align:center; margin-bottom:16px;">' +
           '<div style="font-size:12px; font-weight:700; color:var(--accent); margin-bottom:6px;">' + esc(chosen.seriesName || '') + '</div>' +
           '<div style="font-size:21px; font-weight:800; color:var(--ink); word-break:keep-all;">' + esc(chosen.title) + '</div>' +
-          '<div style="font-size:13px; color:var(--ink-2); margin-top:6px;">' + (chosen.status === 'unread' ? '아직 안 읽은 책!' : ('지금까지 ' + chosen.readCount + '번 읽음')) + '</div>' +
+          '<div style="font-size:13px; color:var(--ink-2); margin-top:6px;">' + (!isReadBook(chosen) ? '아직 안 읽은 책!' : ('지금까지 ' + chosen.readCount + '번 읽음')) + '</div>' +
         '</div>' +
         '<div class="sheet-footer">' +
           '<button type="button" class="btn-secondary" id="pAgain">다시 뽑기</button>' +
@@ -5544,7 +5732,7 @@ button, a, [role="button"], .series-card, .book-row {
         if (recent.length) {
           html += '<div class="dcr-sec-head">최근 읽은 책</div><div class="dcr-list">' + recent.map(function(b) { return rowHtml(b, !!logIds[b.id]); }).join('') + '</div>';
         }
-        var unreadPool = books.filter(function(b) { return !isBookArchived(b) && b.status === 'unread'; });
+        var unreadPool = books.filter(function(b) { return !isBookArchived(b) && isUnreadBook(b); });
         var bySeries = {};
         unreadPool.forEach(function(b) { (bySeries[b.seriesId] = bySeries[b.seriesId] || []).push(b); });
         var seriesIds = Object.keys(bySeries);
@@ -5936,7 +6124,7 @@ button, a, [role="button"], .series-card, .book-row {
     var totalReads = countTotalReads();
     var streak = calcStreak();
     var todayMin = Math.floor(getTodaySec() / 60);
-    var doneBooks = books.filter(function(b) { return b.status === 'done'; }).length;
+    var doneBooks = books.filter(isReadBook).length;
     var enTodayCnt = enTodaySummary(todayKey()).count;
     var maxReadOne = books.reduce(function(m, b) { return Math.max(m, b.readCount || 0); }, 0);
 
@@ -6055,7 +6243,7 @@ button, a, [role="button"], .series-card, .book-row {
       if (lbl) lbl.textContent = '함께 읽는 책 (선택)';
       sel.innerHTML = '<option value="">책 고르지 않고 시간만 기록</option>' +
         getActiveBooks().map(function(b) {
-          return '<option value="' + esc(b.id) + '">' + esc(b.title) + (b.status === 'done' ? ' (다 읽음)' : '') + '</option>';
+          return '<option value="' + esc(b.id) + '">' + esc(b.title) + (isReadBook(b) ? ' (읽은 책)' : '') + '</option>';
         }).join('');
     }
     if (cur) sel.value = cur;
@@ -8374,10 +8562,10 @@ button, a, [role="button"], .series-card, .book-row {
   }
   function dbcCardHtml(dateStr, bkList, opts) {
     opts = opts || {};
-    var headInner = '<span class="dbc-date">' + esc(dbcDateLabel(dateStr)) + '</span><span class="dbc-count">' + bkList.length + '권</span>';
-    var head = opts.jump
-      ? '<button type="button" class="dbc-head dbc-head-btn" data-dbc-jump="' + esc(dateStr) + '" aria-label="' + esc(dateLabelKo(dateStr)) + ' 달력에서 보기">' + headInner + '</button>'
-      : '<div class="dbc-head">' + headInner + '</div>';
+    /* v22: 카드 헤더 전체가 '크게 보기' 갤러리 열기 버튼 (달력 이동은 갤러리 안의 '달력에서 보기' 버튼으로) */
+    var headInner = '<span class="dbc-head-main"><span class="dbc-date">' + esc(dbcDateLabel(dateStr)) + '</span><span class="dbc-count">' + bkList.length + '권</span></span>' +
+      '<span class="dbc-big-pill"><svg class="glyph" aria-hidden="true"><use href="#glyph-expand"></use></svg>크게 보기</span>';
+    var head = '<button type="button" class="dbc-head dbc-head-btn" data-dbc-big="' + esc(dateStr) + '" aria-label="' + esc(dateLabelKo(dateStr)) + ' ' + bkList.length + '권 크게 보기">' + headInner + '</button>';
     return '<section class="dbc-card' + (opts.cls ? (' ' + opts.cls) : '') + '">' +
       head +
       '<div class="dbc-grid">' + bkList.map(dbcTileHtml).join('') + '</div>' +
@@ -8392,6 +8580,179 @@ button, a, [role="button"], .series-card, .book-row {
     root.querySelectorAll('[data-dbc-jump]').forEach(function(btn) {
       btn.addEventListener('click', function() { jumpToCalendarDate(btn.getAttribute('data-dbc-jump')); });
     });
+    root.querySelectorAll('[data-dbc-big]').forEach(function(btn) {
+      btn.addEventListener('click', function() { openBigGallery(btn.getAttribute('data-dbc-big')); });
+    });
+  }
+
+  /* =====================================================================
+     v22: 오늘 독서 크게 보기 — 날짜별 갤러리 모달 + 표지 1장 풀확대 라이트박스
+     - 카드 헤더/크게 보기 탭 → openBigGallery(date): 2열(기본)·3열 토글, 달력에서 보기
+     - 갤러리 표지 탭 → openBigLightbox(idx): 풀확대 1장 + ◀▶ + 스와이프 + 책 상세 열기
+     - 라이트박스는 body 잠금을 따로 건드리지 않음(갤러리 openModal 잠금 위에 겹침)
+     ===================================================================== */
+  var bigView = { date: '', ids: [], idx: 0, cols: 2 };
+
+  function bigGalleryTileHtml(b, idx) {
+    var cov = getBookCover(b.id) || getSeriesCover(b.seriesId);
+    var visual = cov
+      ? '<span class="bg-cover"><img src="' + cov + '" alt="" decoding="async"></span>'
+      : '<span class="bg-cover is-swatch" style="background:' + esc(b.color || '#3E73A8') + ';">' + esc(dbcCaption(b)) + '</span>';
+    var tags = '';
+    if (isFavBook(b)) tags += '<span class="bg-tag fav">♥ 좋아함</span>';
+    if (isRereadBook(b)) tags += '<span class="bg-tag reread">재독 ' + (b.readCount || 0) + '회</span>';
+    return '<button type="button" class="bg-tile" data-bg-idx="' + idx + '" data-bg-book="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 크게 보기">' +
+      visual +
+      '<span class="bg-title">' + esc(b.title) + '</span>' +
+      (tags ? ('<span class="bg-tags">' + tags + '</span>') : '') +
+    '</button>';
+  }
+
+  function bigGalleryHtml() {
+    var dateStr = bigView.date;
+    var list = bigView.ids.map(function(id) { return books.find(function(x) { return x.id === id; }); }).filter(Boolean);
+    var cols = bigView.cols === 3 ? 3 : 2;
+    return '<div class="big-gallery" id="bigGallery" data-big-date="' + esc(dateStr) + '">' +
+      '<div class="bg-head">' +
+        '<div>' +
+          '<div class="bg-date" id="bgDate">' + esc(dbcDateLabel(dateStr)) + '</div>' +
+          '<div class="bg-sub"><span class="bg-count" id="bgCount">' + list.length + '권</span><span class="bg-badge">Nini Book &amp; Play</span></div>' +
+        '</div>' +
+        '<button type="button" class="icon-btn bg-close" id="bgClose" aria-label="크게 보기 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+      '</div>' +
+      '<div class="bg-grid cols-' + cols + '" id="bgGrid">' + list.map(bigGalleryTileHtml).join('') + '</div>' +
+      '<div class="bg-actions">' +
+        '<div class="bg-col-row" role="group" aria-label="표지 크기">' +
+          '<button type="button" class="bg-col-btn' + (cols === 2 ? ' active' : '') + '" data-bg-cols="2" aria-pressed="' + (cols === 2 ? 'true' : 'false') + '">2열</button>' +
+          '<button type="button" class="bg-col-btn' + (cols === 3 ? ' active' : '') + '" data-bg-cols="3" aria-pressed="' + (cols === 3 ? 'true' : 'false') + '">3열</button>' +
+        '</div>' +
+        '<button type="button" class="bg-act-btn" id="bgCalJump" data-bg-cal="' + esc(dateStr) + '">달력에서 보기</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function openBigGallery(dateStr) {
+    dateStr = dateStr || todayKey();
+    var list = dbcBooksForDate(dateStr);
+    if (!list.length) { showToast('이 날은 체크한 책이 없어요'); return; }
+    bigView.date = dateStr;
+    bigView.ids = list.map(function(b) { return b.id; });
+    bigView.idx = 0;
+    drawBigGallery();
+  }
+
+  function drawBigGallery() {
+    openModal(bigGalleryHtml());
+    var closeBtn = document.getElementById('bgClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    document.querySelectorAll('[data-bg-idx]').forEach(function(btn) {
+      btn.addEventListener('click', function() { openBigLightbox(parseInt(btn.getAttribute('data-bg-idx'), 10) || 0); });
+    });
+    document.querySelectorAll('[data-bg-cols]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var c = parseInt(btn.getAttribute('data-bg-cols'), 10);
+        if (c !== 2 && c !== 3) return;
+        if (c === bigView.cols) return;
+        bigView.cols = c;
+        drawBigGallery();
+      });
+    });
+    var calBtn = document.getElementById('bgCalJump');
+    if (calBtn) calBtn.addEventListener('click', function() {
+      var ds = calBtn.getAttribute('data-bg-cal');
+      closeModal();
+      jumpToCalendarDate(ds);
+    });
+  }
+
+  function bigLightboxBook() {
+    var id = bigView.ids[bigView.idx];
+    return books.find(function(x) { return x.id === id; });
+  }
+
+  function bigLightboxHtml() {
+    var b = bigLightboxBook();
+    if (!b) return '';
+    var cov = getBookCover(b.id) || getSeriesCover(b.seriesId);
+    var visual = cov
+      ? '<img class="lb-cover" id="lbCoverImg" src="' + cov + '" alt="' + esc(b.title) + ' 표지" decoding="async">'
+      : '<span class="lb-swatch" id="lbCoverSwatch" style="background:' + esc(b.color || '#3E73A8') + ';">' + esc(b.title) + '</span>';
+    var meta = '<span class="lb-chip">' + (isReadBook(b) ? '읽은 책' : '안 읽음') + '</span>';
+    if ((b.readCount || 0) > 0) meta += '<span class="lb-chip' + (isRereadBook(b) ? ' reread' : '') + '">' + b.readCount + '번 읽음</span>';
+    if (isFavBook(b)) meta += '<span class="lb-chip fav">♥ 좋아함</span>';
+    var n = bigView.ids.length;
+    var atFirst = bigView.idx <= 0;
+    var atLast = bigView.idx >= n - 1;
+    return '<div class="lb-top">' +
+        '<span class="lb-counter" id="lbCounter">' + (bigView.idx + 1) + ' / ' + n + '</span>' +
+        '<button type="button" class="lb-close" id="lbClose" aria-label="풀확대 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+      '</div>' +
+      '<div class="lb-stage" id="lbStage">' +
+        '<button type="button" class="lb-nav' + (atFirst ? ' is-disabled' : '') + '" id="lbPrev" aria-label="이전 책" aria-disabled="' + (atFirst ? 'true' : 'false') + '">◀</button>' +
+        '<div class="lb-cover-wrap">' + visual + '</div>' +
+        '<button type="button" class="lb-nav' + (atLast ? ' is-disabled' : '') + '" id="lbNext" aria-label="다음 책" aria-disabled="' + (atLast ? 'true' : 'false') + '">▶</button>' +
+      '</div>' +
+      '<div class="lb-info" id="lbInfo">' +
+        '<div class="lb-title" id="lbTitle">' + esc(b.title) + '</div>' +
+        '<div class="lb-series" id="lbSeries">' + esc(b.seriesName || '단행본') + '</div>' +
+        '<div class="lb-meta" id="lbMeta">' + meta + '</div>' +
+      '</div>' +
+      '<div class="lb-actions" id="lbActions">' +
+        '<button type="button" class="lb-detail-btn" id="lbDetail">책 상세 열기</button>' +
+        '<button type="button" class="lb-close-btn" id="lbCloseBtn">닫기</button>' +
+      '</div>';
+  }
+
+  function drawBigLightbox() {
+    var lb = document.getElementById('bigLb');
+    if (!lb) return;
+    lb.innerHTML = bigLightboxHtml();
+    lb.classList.add('open');
+    var closeBtn = document.getElementById('lbClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeBigLightbox);
+    var closeBtn2 = document.getElementById('lbCloseBtn');
+    if (closeBtn2) closeBtn2.addEventListener('click', closeBigLightbox);
+    var prev = document.getElementById('lbPrev');
+    if (prev) prev.addEventListener('click', function() { bigLightboxMove(-1); });
+    var next = document.getElementById('lbNext');
+    if (next) next.addEventListener('click', function() { bigLightboxMove(1); });
+    var detail = document.getElementById('lbDetail');
+    if (detail) detail.addEventListener('click', function() {
+      var b = bigLightboxBook();
+      if (!b) return;
+      closeBigLightbox();
+      openBookDetail(b.id);
+    });
+  }
+
+  function openBigLightbox(idx) {
+    if (!bigView.ids.length) return;
+    idx = (typeof idx === 'number' && !isNaN(idx)) ? idx : 0;
+    if (idx < 0) idx = 0;
+    if (idx >= bigView.ids.length) idx = bigView.ids.length - 1;
+    bigView.idx = idx;
+    drawBigLightbox();
+  }
+
+  function closeBigLightbox() {
+    var lb = document.getElementById('bigLb');
+    if (!lb) return;
+    lb.classList.remove('open');
+    lb.innerHTML = '';
+  }
+
+  function bigLightboxMove(delta) {
+    var n = bigView.ids.length;
+    if (n < 2) return;
+    var ni = bigView.idx + delta;
+    if (ni < 0 || ni >= n) return;
+    bigView.idx = ni;
+    drawBigLightbox();
+  }
+
+  function bigLightboxOpen() {
+    var lb = document.getElementById('bigLb');
+    return !!(lb && lb.classList.contains('open'));
   }
   function bindShelfDoneToggle(root) {
     if (!root) return;
@@ -9365,7 +9726,7 @@ button, a, [role="button"], .series-card, .book-row {
     var list = getEnglishSeriesList();
     var cards = list.map(function(s) {
       var sb = books.filter(function(b) { return b.seriesId === s.id; });
-      var sd = sb.filter(function(b) { return b.status === 'done'; }).length;
+      var sd = sb.filter(isReadBook).length;
       var sp = sb.length ? Math.round((sd / sb.length) * 100) : 0;
       var cov = getSeriesCover(s.id);
       return '<button type="button" class="en-book-card" data-en-book="' + esc(s.id) + '">' +
